@@ -4,11 +4,9 @@ import {
   Bell,
   CreditCard,
   HelpCircle,
-  Home,
-  Layers,
   MapPin,
   Package,
-  Salad, Settings, Shield, Star, Tag,
+  Settings, Shield, Star, Tag,
   UserCheck,
   Users,
   Menu

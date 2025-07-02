@@ -2,7 +2,6 @@
 import {FormControl, FormField, FormItem, FormLabel, FormMessage} from "@/components/ui/form";
 import {Input} from "@/components/ui/input";
 import { type Component, type HTMLAttributes, onMounted, ref } from 'vue'
-import getAssets from '@/services/getAssets.ts'
 import { cn } from '@/lib/utils.ts'
 
 
