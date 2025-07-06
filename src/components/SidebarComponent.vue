@@ -25,13 +25,16 @@ import { useRoute, useRouter } from 'vue-router'
 import { onMounted, ref } from 'vue'
 import { toast } from 'vue-sonner'
 import { Button } from '@/components/ui/button'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import {useUserStore} from "@/stores/user.ts";
+
 
 const router = useRouter()
 const route = useRoute()
-const pathName = route.path;
 const currentPage = ref<string>()
 const sidebar = useSidebar()
+const userStore = useUserStore();
+
+
 // Menu items.
 const items = [
   {
@@ -41,12 +44,12 @@ const items = [
   },
   {
     title: 'User Management',
-    url: '/',
+    url: '/users',
     icon: Users,
   },
   {
     title: 'Driver Validation',
-    url: '#',
+    url: '/driver-validation',
     icon: UserCheck,
   },
   {
@@ -100,9 +103,21 @@ const redirectTo = (url: string, title: string) => {
   currentPage.value = title;
   router.push(url)
 }
-onMounted(()=>{
-  const current = items.find(item=>(item.url == pathName));
 
+const getCurrentUserInitials = () => {
+  if (userStore.user){
+    const userName = userStore.user.username;
+
+    return (userName.slice(0,2).toUpperCase());
+  }else{
+    return 'NN'
+  }
+}
+onMounted(()=>{
+  const path = route.path;
+  const pathName = path.split('/')[1];
+  const current = items.find(item=>(item.url == '/'+pathName));
+  console.log(pathName);
   if (current) {
     currentPage.value = current?.title
   }else{
@@ -163,10 +178,9 @@ onMounted(()=>{
           <Button variant="ghost" size="icon" className="text-white hover:bg-gray-800">
             <Bell className="h-5 w-5" />
           </Button>
-          <Avatar>
-            <AvatarImage src="RR.pg"></AvatarImage>
-            <AvatarFallback className="bg-gray-700 text-white">AD</AvatarFallback>
-          </Avatar>
+         <div class="bg-gray-700 rounded-full backdrop-blur-lg m-2">
+          <div class="text-white m-2">{{getCurrentUserInitials()}}</div>
+         </div>
         </div>
       </div>
     </header>

@@ -10,4 +10,5 @@ import SidebarComponent from '@/components/SidebarComponent.vue'
       <RouterView/>
     </main>
   </SidebarProvider>
+
 </template>

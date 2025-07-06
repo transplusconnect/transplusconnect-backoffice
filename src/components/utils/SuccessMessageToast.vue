@@ -14,8 +14,8 @@ const toastId = ref<string|number|null>();
 
 const showToast = ()=>{
   toastId.value = toast.success(props.title?props.title:'Opération réussie',{
-    class:'bg-blue-500',
     description:props.message,
+    richColors:true
   })
 }
 

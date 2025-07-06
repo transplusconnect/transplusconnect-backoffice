@@ -23,7 +23,7 @@ const emit = defineEmits<{
 
 <template>
   <Button :disabled="loading" :type="type" @click="emit('clicked')" :value="value?value:null" :class="state=='double'?'bg-neutral-800 border-[1px] border-main hover:bg-main hover:text-white custom-shadow':'bg-main text-white custom-shadow hover:bg-main'" class="font-heading font-bold text-heading8 rounded-3xl p-5">
-    <default-spinner :loading="loading"/>
+    <default-spinner v-if="loading"/>
     <div v-if="!loading" class="flex justify-between">
       <component v-if="icon" :is="icon.name" :class="cn('mx-1',icon.class)"/>
       <div class="mx-2">{{text}}</div>
