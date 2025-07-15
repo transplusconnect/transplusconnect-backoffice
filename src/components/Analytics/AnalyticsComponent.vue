@@ -1,0 +1,129 @@
+<script setup lang="ts">
+
+import DashboardShell from '@/components/utils/DashboardShell.vue'
+import PageHeader from '@/components/utils/PageHeader.vue'
+import { computed, onMounted, ref } from 'vue'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import type { FrequencyStats, Statistics } from '@/models/statistics.ts'
+import { useStatsStore } from '@/stores/statistics.ts'
+import ErrorMessageToast from '@/components/utils/ErrorMessageToast.vue'
+import KPICard from '@/components/utils/KPICard.vue'
+import { Clock, Package, TrendingUp, Truck, Users } from 'lucide-vue-next'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+
+const statsStore = useStatsStore();
+
+const frequency = ref<'monthly'|'weekly'|'today'>('monthly');
+const stats = ref<Statistics>();
+const orderFrequency = ref<FrequencyStats[]>();
+const insuranceFrequency = ref<FrequencyStats[]>();
+const showErrorMessage = ref<boolean>(false);
+const errorMessage = ref<string>('');
+const orderCategory = computed(() => ({
+  order:{
+    name:'Orders',
+    color:'#FF7300',
+  }
+}))
+
+
+const getPlatformStats =async () => {
+  showErrorMessage.value = false;
+  errorMessage.value = '';
+  stats.value = await statsStore.getStats();
+  if (statsStore.errorMessage ){
+    errorMessage.value = statsStore.errorMessage;
+    showErrorMessage.value = true;
+  }
+}
+
+const getOrderFrequency =async () => {
+  showErrorMessage.value = false;
+  errorMessage.value = '';
+  orderFrequency.value = await statsStore.getOrderFrequency(frequency.value);
+  if (statsStore.errorMessage ){
+    errorMessage.value = statsStore.errorMessage;
+    showErrorMessage.value = true;
+  }
+}
+
+const getInsuranceFrequency =async () => {
+  showErrorMessage.value = false;
+  errorMessage.value = '';
+  insuranceFrequency.value = await statsStore.getInsuranceUsageFrequency(frequency.value);
+  if (statsStore.errorMessage ){
+    errorMessage.value = statsStore.errorMessage;
+    showErrorMessage.value = true;
+  }
+}
+
+const xFormater = (i: number): string =>`${orderFrequency.value![i]?.x}`;
+const yFormater = (i: number) => i;
+
+onMounted(async () => {
+  await getPlatformStats();
+  await getOrderFrequency();
+  await getInsuranceFrequency();
+})
+
+</script>
+
+<template>
+  <error-message-toast :show-toast="showErrorMessage" :message="errorMessage"/>
+  <DashboardShell>
+
+      <PageHeader title="Analytics Overview">
+        <Select :defaultValue="frequency">
+          <SelectTrigger class="w-40 bg-gray-900 border-gray-700 text-white">
+            <SelectValue placeholder="Select a frequency" class="text-white" />
+          </SelectTrigger>
+          <SelectContent class="bg-gray-900 border-gray-700">
+            <SelectItem value="today" class="text-white hover:bg-gray-800 focus:bg-gray-800">
+              Today
+            </SelectItem>
+            <SelectItem value="weekly" class="text-white hover:bg-gray-800 focus:bg-gray-800">
+              This Week
+            </SelectItem>
+            <SelectItem value="monthly" class="text-white hover:bg-gray-800 focus:bg-gray-800">
+              This Month
+            </SelectItem>
+          </SelectContent>
+        </Select>
+      </PageHeader>
+
+      <div v-if="stats" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <KPICard title="Total Clients" :value="stats.clients_count"  :icon="Users" />
+          <KPICard title="Total Drivers" :value="stats.drivers_count" :icon="Truck" />
+          <KPICard title="Total Orders" :value="stats.orders_count" :icon="Package" />
+          <KPICard title="Active Deliveries" :value="stats.orders_in_delivery_count" :icon="TrendingUp" />
+          <KPICard title="Avg Delivery Time" :value="stats.average_delivery_time" :icon="Clock" />
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card class="bg-gray-900 border-gray-800">
+          <CardHeader>
+            <CardTitle clas="text-white">Orders Per Day</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div class="h-64">
+              <div v-if="orderFrequency" class="w-full h-full">
+                <BarChart>
+
+                </BarChart>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+  </DashboardShell>
+</template>
+
+<style scoped>
+
+</style>

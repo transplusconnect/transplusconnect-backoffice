@@ -1,9 +1,14 @@
 <script setup lang="ts">
-import TheWelcome from '../components/TheWelcome.vue'
+import { SidebarProvider } from '@/components/ui/sidebar'
+import SidebarComponent from '@/components/SidebarComponent.vue'
 </script>
 
 <template>
-  <main>
-    <TheWelcome />
-  </main>
+  <SidebarProvider>
+    <SidebarComponent/>
+    <main>
+      <RouterView/>
+    </main>
+  </SidebarProvider>
+
 </template>

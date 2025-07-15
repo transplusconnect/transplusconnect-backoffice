@@ -8,14 +8,33 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: HomeView,
+      children: [
+        {
+          path:'',
+          name:'analytics',
+          component: ()=>import('../components/Analytics/AnalyticsComponent.vue')
+        },
+        {
+          path:'driver-validation',
+          name:'driver-validation',
+          component: ()=>import('../components/Driver_validation/DriverValidationComponent.vue'),
+        },
+        {
+          path:'driver-validation/:id',
+          name:'driver-validation-details',
+          component:()=>import('../components/Driver_validation/DriverDetails.vue'),
+        },
+        {
+          path:'users',
+          name:'user-management',
+          component:()=>import('../components/user_management/UserManagementComponent.vue')
+        }
+      ]
     },
     {
-      path: '/about',
-      name: 'about',
-      // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
-      component: () => import('../views/AboutView.vue'),
+      path:'/login',
+      name:'login',
+      component: ()=>import('../views/LoginView.vue'),
     },
   ],
 })
