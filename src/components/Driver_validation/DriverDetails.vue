@@ -237,8 +237,6 @@ onMounted(getDriver)
         </div>
       </CardContent>
     </Card>
-
-    <RejectionDialog v-if="driver" :id="driver.id" :show="showDialog" />
   </dashboard-shell>
 </template>
 

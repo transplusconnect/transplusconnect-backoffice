@@ -4,8 +4,8 @@ export interface User {
   email:          string;
   password:       string;
   remember_token: null;
-  status:         string;
-  access_level:   string;
+  status:         "active"|"inactive";
+  access_level:   "super-admin"|"manager"|"admin";
   refresh_token:  string;
   created_at:     Date;
   updated_at:     Date;

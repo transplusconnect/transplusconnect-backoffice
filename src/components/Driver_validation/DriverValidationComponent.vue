@@ -20,9 +20,9 @@ const filters = [
     {
       label: "Status",
       options: [
-        { value: "pending", label: "Pending" },
-        { value: "approved", label: "Approved" },
-        { value: "rejected", label: "Rejected" },
+        { value: "pending", label: "En attente" },
+        { value: "approved", label: "Approuvé" },
+        { value: "rejected", label: "Rejeté" },
       ],
       defaultValue: "pending",
     },
@@ -83,7 +83,8 @@ const tableData = computed( ()=>{
         "status":"En attente",
         "documents":{
           "driverLicence":{uploaded:item.licence_file_url!==null},
-          "identityCard":{uploaded:item.identity_card_url!==null},
+          "identityCardFront":{uploaded:item.identity_card_front_url!==null},
+          "identityCardBack":{uploaded:item.identity_card_back_url!==null},
           "technicalControl":{uploaded:item.controle_technical_url!==null},
           "gray-card":{uploaded:item.gray_card_file_url!==null},
           "photo":{uploaded:item.facial_photo_url!==null},
@@ -107,9 +108,9 @@ onMounted(async () => {
 <template>
   <error-message-toast :show-toast="showErrorMessage" :message="errorMessage"/>
   <dashboard-shell>
-    <PageHeader title="Driver Account Validation">
+    <PageHeader title="Validation des transporteurs">
       <Badge variant="outline" class="border-yellow-500 text-yellow-400" >
-        {{pendingRequests?.length ?? 0}} Pending Reviews
+        {{pendingRequests?.length ?? 0}} Requêtes en attente
       </Badge>
     </PageHeader>
     <!--- TODO:Implement search drivers and activate filters -->

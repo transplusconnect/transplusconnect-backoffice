@@ -19,11 +19,11 @@ export const useStatsStore = defineStore('stats', {
         if (apiResponse.status === 200) {
           return apiResponse.data.data;
         }else {
-          this.errorMessage = "Something went wrong";
+          this.errorMessage = "Une erreur est survenue.";
           return Promise.reject();
         }
       }catch (e){
-        this.errorMessage = "Something went wrong";
+        this.errorMessage = "Une erreur est survenue.";
         this.loading = false;
         return Promise.reject();
       }
@@ -38,11 +38,11 @@ export const useStatsStore = defineStore('stats', {
         if (apiResponse.status === 200) {
           return apiResponse.data.data;
         }else {
-          this.errorMessage = "Something went wrong";
+          this.errorMessage = "Une erreur est survenue.";
           return Promise.reject();
         }
       }catch (e){
-        this.errorMessage = "Something went wrong";
+        this.errorMessage = "Une erreur est survenue.";
         this.loading = false;
         return Promise.reject();
       }
@@ -52,16 +52,16 @@ export const useStatsStore = defineStore('stats', {
       this.loading  = true;
       try {
         const query = frequency ?? 'monthly';
-        const apiResponse = await  axios.get('stats/insurance-usage-fraquency',{data:query});
+        const apiResponse = await  axios.get('stats/insurance-usage-frequency',{data:query});
         this.loading  = false;
         if (apiResponse.status === 200) {
           return apiResponse.data.data;
         }else {
-          this.errorMessage = "Something went wrong";
+          this.errorMessage = "Une erreur est survenue.";
           return Promise.reject();
         }
       }catch (e){
-        this.errorMessage = "Something went wrong";
+        this.errorMessage = "Une erreur est survenue.";
         this.loading = false;
         return Promise.reject();
       }

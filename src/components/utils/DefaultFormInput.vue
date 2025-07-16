@@ -38,12 +38,12 @@ onMounted(initPassword)
   <FormField v-slot="{ componentField }" :name="name" >
     <FormItem class="w-full">
       <FormLabel>
-        <div class="text-neutral-100 font-normal text-simpleText" > {{label}}</div>
+        <div > {{label}}</div>
       </FormLabel>
       <FormControl>
         <div class="relative">
-          <Input v-if="!password" :type="type??'text'" :placeholder="placeholder" v-bind="componentField" class="bg-neutral-700 border-none text-neutral-200" :class="icon?'pr-10':''" />
-          <Input v-if="password" :type="showPassword?'text':'password'" :placeholder="placeholder" v-bind="componentField" class="bg-neutral-700 border-none text-neutral-200" :class="icon?'pr-10':''"  />
+          <Input v-if="!password" :type="type??'text'" :placeholder="placeholder" v-bind="componentField" class="bg-gray-800 border-gray-700 text-white placeholder:text-gray-400" :class="icon?'pr-10':''" />
+          <Input v-if="password" :type="showPassword?'text':'password'" :placeholder="placeholder" v-bind="componentField" class="bg-gray-800 border-gray-700 text-white placeholder:text-gray-400" :class="icon?'pr-10':''"  />
           <button v-if="password && icon" type="button" @click="showPassword=!showPassword" class="absolute end-0 inset-y-0 flex items-center justify-center px-2">
             <component v-if="showPassword " :is="password.hiddenPasswordIcon.name" :class="cn(password.hiddenPasswordIcon.class)" />
             <component v-if="!showPassword" :is="icon.name" :class="cn(icon.class)"/>

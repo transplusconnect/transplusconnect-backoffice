@@ -28,6 +28,31 @@ const router = createRouter({
           path:'users',
           name:'user-management',
           component:()=>import('../components/user_management/UserManagementComponent.vue')
+        },
+        {
+          path:'payments',
+          name:'payments',
+          component:()=>import('../components/payments/PaymentsComponent.vue')
+        },
+        {
+          path:'orders',
+          name:'orders',
+          component:()=>import('../components/order_management/order_management.vue')
+        },
+        {
+          path:'reviews',
+          name:'reviews',
+          component:()=>import('../components/reviews/ReviewComponent.vue')
+        },
+        {
+          path:'promotions',
+          name:'promotions',
+          component:()=>import('../components/promotions/PromotionsManagement.vue')
+        },
+        {
+          path:'access',
+          name:'access',
+          component:()=>import('../components/access_control/AccessControlManagement.vue')
         }
       ]
     },

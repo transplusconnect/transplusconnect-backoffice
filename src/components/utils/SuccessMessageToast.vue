@@ -39,7 +39,6 @@ watch(()=>props.dismiss,(newDismiss)=>{
 </script>
 
 <template>
-  <Toaster/>
 </template>
 
 <style scoped>

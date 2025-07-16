@@ -4,7 +4,8 @@ export interface Statistics {
   clients_count:            number;
   orders_in_delivery_count: number;
   average_delivery_time:    number;
-
+  monthly_revenue:number|null;
+  platform_commission:number|null;
 }
 
 export interface FrequencyStats {

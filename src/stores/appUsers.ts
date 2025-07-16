@@ -52,10 +52,14 @@ export const useAppUserStore = defineStore('appUserStore', {
     async searchUser(search: string): Promise<AppUser[]> {
       this.loading = true;
       try {
-        const apiResponse = await  axios.get(`/users/search`,{data:{search:search, type:"Client"}});
+        const query = {
+          search:search,
+          type:"Client"
+        }
+        const apiResponse = await  axios.get(`/users/search`,{params:query});
         this.loading = false;
         if (apiResponse.status === 200) {
-          return apiResponse.data.data;
+          return apiResponse.data;
         }else {
           this.errorMessage = "Une erreur s'est produite";
           return Promise.reject();
