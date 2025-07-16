@@ -22,13 +22,13 @@ const driver = ref<Driver>()
 const showErrorMessage = ref(false)
 const errorMessage = ref('')
 const showSuccessMessage = ref(false)
-const showDialog = ref(false)
 
 const documentsStats = computed(() => {
   if (driver.value) {
     return {
       driverLicence: { uploaded: driver.value.licence_file_url !== null },
-      identityCard: { uploaded: driver.value.identity_card_url !== null },
+      identityCardFront: { uploaded: driver.value.identity_card_back_url !== null },
+      identityCardBack: { uploaded: driver.value.identity_card_back_url !== null },
       technicalControl: { uploaded: driver.value.controle_technical_url !== null },
       grayCard: { uploaded: driver.value.gray_card_file_url !== null },
       photo: { uploaded: driver.value.facial_photo_url !== null },
@@ -45,7 +45,8 @@ const documents = computed(() => {
   if (driver.value) {
     return [
       { id: 'Permis de conduire', src: driver.value.licence_file_url },
-      { id: "Carte d'identité", src: driver.value.licence_file_url },
+      { id: "Avant Carte d'identité", src: driver.value.identity_card_front_url },
+      {id:"Arrière Carte d'identité", src: driver.value.identity_card_front_url },
       { id: "Photo d'identité", src: driver.value.facial_photo_url },
       { id: 'Carte grise', src: driver.value.gray_card_file_url },
       { id: 'RC Professionnelle ', src: driver.value.professional_rc_url },

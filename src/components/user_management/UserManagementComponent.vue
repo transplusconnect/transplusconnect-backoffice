@@ -1,19 +1,15 @@
 <script setup lang="ts">
 
 import PageHeader from '@/components/utils/PageHeader.vue'
-import { Button } from '@/components/ui/button'
-import { Plus } from 'lucide-vue-next';
 import { Tabs, TabsList, TabsContent, TabsTrigger } from '@/components/ui/tabs'
 import FilterBar from '@/components/utils/FilterBar.vue'
 import DataTable from '@/components/utils/DataTable.vue'
-import ActionButtons from '@/components/user_management/ActionButtons.vue'
 import { computed, h, onMounted, ref } from 'vue'
 import type { Driver } from '@/models/driver.ts'
 import type { AppUser } from '@/models/appUser.ts'
 import { useAppUserStore } from '@/stores/appUsers.ts'
 import { useDriverStore } from '@/stores/drivers.ts'
 import StatusBadge from '@/components/utils/StatusBadge.vue'
-import DriversActionButtons from '@/components/user_management/DriversActionButtons.vue'
 import DashboardShell from '@/components/utils/DashboardShell.vue'
 import ErrorMessageToast from '@/components/utils/ErrorMessageToast.vue'
 

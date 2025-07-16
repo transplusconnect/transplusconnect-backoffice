@@ -2,7 +2,7 @@
 
 import DashboardShell from '@/components/utils/DashboardShell.vue'
 import PageHeader from '@/components/utils/PageHeader.vue'
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import {
   Select,
   SelectContent,
@@ -26,12 +26,6 @@ const orderFrequency = ref<FrequencyStats[]>();
 const insuranceFrequency = ref<FrequencyStats[]>();
 const showErrorMessage = ref<boolean>(false);
 const errorMessage = ref<string>('');
-const orderCategory = computed(() => ({
-  order:{
-    name:'Orders',
-    color:'#FF7300',
-  }
-}))
 
 
 const getPlatformStats =async () => {

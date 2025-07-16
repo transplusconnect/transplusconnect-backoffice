@@ -16,17 +16,6 @@ const driverStore = useDriverStore();
 const errorMessage = ref<string>('');
 const showErrorMessage = ref<boolean>(false);
 const pendingRequests = ref<Driver[]>();
-const filters = [
-    {
-      label: "Status",
-      options: [
-        { value: "pending", label: "En attente" },
-        { value: "approved", label: "Approuvé" },
-        { value: "rejected", label: "Rejeté" },
-      ],
-      defaultValue: "pending",
-    },
-]
 
 const columns = [
   { key: "name", label: "Nom du Chauffeur" },

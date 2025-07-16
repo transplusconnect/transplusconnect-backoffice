@@ -59,7 +59,7 @@ switch (type) {
 
 const promotionData = computed(()=>{
 if (promotions.value){
-  let data = [];
+  const data = [];
   promotions.value.forEach((promotion) => {
     data.push({
       code: promotion.code,

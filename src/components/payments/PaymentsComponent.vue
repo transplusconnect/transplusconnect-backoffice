@@ -5,7 +5,6 @@ import FilterBar from '@/components/utils/FilterBar.vue'
 import DataTable from '@/components/utils/DataTable.vue'
 import { computed, h, onMounted, ref } from 'vue'
 import StatusBadge from '@/components/utils/StatusBadge.vue'
-import ActionButtons from '@/components/payments/ActionButtons.vue'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { usePaymentStore } from '@/stores/payments.ts'
 import type { Payment } from '@/models/payment.ts'
@@ -98,7 +97,7 @@ switch (type) {
 }
 
 const paymentsData = computed(() => {
-let data = [];
+const data = [];
 if (payments.value){
   payments.value.forEach((payment)=>{
     data.push({
@@ -115,7 +114,7 @@ return data
 })
 
 const payoutsData = computed(()=>{
-let data = [];
+const data = [];
 if (payouts.value){
   payouts.value.forEach((payout)=>{
     data.push({
