@@ -19,8 +19,8 @@ const title = ref<string>();
 const loading = ref<boolean>()
 
 const formSchema = toTypedSchema(z.object({
-  email: z.string().email("Enter a valid email address"),
-  password: z.string().min(6,"Password must be at least 6 characters"),
+  email: z.string().email("Veuillez entre une  addresse mail valide"),
+  password: z.string().min(6,"Le mot de passe doit contenir au moins 6 charatères"),
 }))
 
 const { handleSubmit } = useForm({
@@ -73,7 +73,7 @@ watch(()=>userStore.loading,(newLoading)=>{
 
         <default-form-input
           name="password"
-          label="Password"
+          label="Mot de passe"
           placeholder="••••••••••••••••"
           :icon="{
             name:Eye
@@ -85,7 +85,7 @@ watch(()=>userStore.loading,(newLoading)=>{
           }"
         />
 
-        <default-button state="double" text="Sign in" type="submit" :loading="loading"/>
+        <default-button state="double" text="Se connecter" type="submit" :loading="loading"/>
       </form>
     </div>
   </div>

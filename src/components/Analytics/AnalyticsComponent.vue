@@ -14,8 +14,9 @@ import type { FrequencyStats, Statistics } from '@/models/statistics.ts'
 import { useStatsStore } from '@/stores/statistics.ts'
 import ErrorMessageToast from '@/components/utils/ErrorMessageToast.vue'
 import KPICard from '@/components/utils/KPICard.vue'
-import { Clock, Package, TrendingUp, Truck, Users } from 'lucide-vue-next'
+import { Clock, DollarSign, Package, TrendingUp, Truck, Users } from 'lucide-vue-next'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import OrderFrequencyComponent from '@/components/Analytics/OrderFrequencyComponent.vue'
 
 const statsStore = useStatsStore();
 
@@ -25,12 +26,6 @@ const orderFrequency = ref<FrequencyStats[]>();
 const insuranceFrequency = ref<FrequencyStats[]>();
 const showErrorMessage = ref<boolean>(false);
 const errorMessage = ref<string>('');
-const orderCategory = computed(() => ({
-  order:{
-    name:'Orders',
-    color:'#FF7300',
-  }
-}))
 
 
 const getPlatformStats =async () => {
@@ -63,8 +58,11 @@ const getInsuranceFrequency =async () => {
   }
 }
 
-const xFormater = (i: number): string =>`${orderFrequency.value![i]?.x}`;
-const yFormater = (i: number) => i;
+const handleFilterChange = async ()=>{
+  await getPlatformStats();
+  await getOrderFrequency();
+  await getInsuranceFrequency();
+}
 
 onMounted(async () => {
   await getPlatformStats();
@@ -78,20 +76,20 @@ onMounted(async () => {
   <error-message-toast :show-toast="showErrorMessage" :message="errorMessage"/>
   <DashboardShell>
 
-      <PageHeader title="Analytics Overview">
-        <Select :defaultValue="frequency">
+      <PageHeader title="Vue d'ensemble des statistiques">
+        <Select defaultValue="monthly" v-model="frequency" @update:model-value="handleFilterChange">
           <SelectTrigger class="w-40 bg-gray-900 border-gray-700 text-white">
             <SelectValue placeholder="Select a frequency" class="text-white" />
           </SelectTrigger>
           <SelectContent class="bg-gray-900 border-gray-700">
             <SelectItem value="today" class="text-white hover:bg-gray-800 focus:bg-gray-800">
-              Today
+              Aujourd'hui
             </SelectItem>
             <SelectItem value="weekly" class="text-white hover:bg-gray-800 focus:bg-gray-800">
-              This Week
+              Cette semaine
             </SelectItem>
             <SelectItem value="monthly" class="text-white hover:bg-gray-800 focus:bg-gray-800">
-              This Month
+              Ce mois
             </SelectItem>
           </SelectContent>
         </Select>
@@ -103,19 +101,32 @@ onMounted(async () => {
           <KPICard title="Total Orders" :value="stats.orders_count" :icon="Package" />
           <KPICard title="Active Deliveries" :value="stats.orders_in_delivery_count" :icon="TrendingUp" />
           <KPICard title="Avg Delivery Time" :value="stats.average_delivery_time" :icon="Clock" />
+          <KPICard title="Revenue mensuelle" :value="stats.monthly_revenue??'0€'" :icon="DollarSign"/>
+          <KPICard title="Commissions Plateforme" :value="stats.platform_commission??'0€'" :icon="TrendingUp"/>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card class="bg-gray-900 border-gray-800">
           <CardHeader>
-            <CardTitle clas="text-white">Orders Per Day</CardTitle>
+            <CardTitle clas="text-white">Commande par Jour</CardTitle>
           </CardHeader>
           <CardContent>
             <div class="h-64">
               <div v-if="orderFrequency" class="w-full h-full">
-                <BarChart>
+                <OrderFrequencyComponent :data="orderFrequency"/>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
-                </BarChart>
+        <Card class="bg-gray-900 border-gray-800">
+          <CardHeader>
+            <CardTitle clas="text-white">Utilisations des Assurances</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div class="h-64">
+              <div v-if="insuranceFrequency" class="w-full h-full">
+                <OrderFrequencyComponent :data="insuranceFrequency"/>
               </div>
             </div>
           </CardContent>

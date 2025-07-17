@@ -12,6 +12,7 @@ const app = createApp(App)
 
 app.use(createPinia())
 app.use(router)
+document.title='TransplusConnect'
 
 app.config.globalProperties.$axios=axios;
 axios.defaults.baseURL='https://api.transplusconnect.fr/api/';

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { Badge } from '@/components/ui/badge'
 
 const props = defineProps<{
@@ -25,6 +25,7 @@ const getStatusColor = (status:string) => {
     case 'approved':
     case 'envoyé':
     case 'sent':
+    case 'livré':
       return 'bg-green-600 text-white'
     case 'en attente':
     case 'pending':
@@ -34,6 +35,8 @@ const getStatusColor = (status:string) => {
     case 'en cours':
     case 'in progress':
     case 'in-progress':
+    case 'en chemin':
+    case 'récuperation':
       return 'bg-blue-600 text-white'
     case 'rejeté':
     case 'rejected':
@@ -51,6 +54,10 @@ const getStatusColor = (status:string) => {
       return 'bg-gray-600 text-white'
   }
 }
+
+onMounted(()=>{
+  console.log(props.status)
+})
 </script>
 
 <template>

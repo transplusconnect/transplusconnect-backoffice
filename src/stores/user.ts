@@ -5,6 +5,7 @@ import axios from "axios";
 export  const useUserStore = defineStore('user',{
   state (){
     return {
+      users : null as User[]| null,
       user : null as User | null,
       errorMessage : null as string | null,
       loading:false,
@@ -40,9 +41,70 @@ export  const useUserStore = defineStore('user',{
         localStorage.setItem('token', token);
         return true
       }catch (error) {
-        this.errorMessage = "Email or password incorrect, please try again";
+        this.errorMessage = "Email ou mot de passe incorrect, veuillez réessayer";
         this.loading=false;
         return false;
+      }
+    },
+
+    async getUsers(): Promise<void>{
+      this.loading=true;
+      try {
+        const apiResponse = await axios.get('/admins')
+        if(apiResponse.status === 200){
+          this.users = apiResponse.data
+        }else {
+          this.errorMessage = "Une erreur est survenue, veuillez réessayer "
+          return Promise.reject()
+        }
+      }catch (e){
+        this.errorMessage = "Une erreur est survenue, veuillez réessayer"
+        this.loading = false;
+        return Promise.reject()
+      }
+    },
+
+    async createAdmin(username:string, email:string, password:string):Promise<boolean>{
+      this.loading=true;
+      try {
+        const query = {
+          username: username,
+          email: email,
+          password: password
+        }
+        const apiResponse = await axios.post('admins',query);
+        if(apiResponse.status === 200){
+          return true;
+        }else {
+          this.errorMessage = "Une erreur est survenue, veuillez réessayer "
+          return false
+        }
+      }catch (e){
+        this.errorMessage = "Une erreur est survenue, veuillez réessayer"
+        this.loading = false;
+        return false
+      }
+    },
+
+    async createManager (username:string, email:string, password:string):Promise<boolean>{
+      this.loading=true;
+      try {
+        const query = {
+          username: username,
+          email: email,
+          password: password
+        }
+        const apiResponse = await axios.post('admins/managers',query);
+        if(apiResponse.status === 200){
+          return true;
+        }else {
+          this.errorMessage = "Une erreur est survenue, veuillez réessayer "
+          return false
+        }
+      }catch (e){
+        this.errorMessage = "Une erreur est survenue, veuillez réessayer"
+        this.loading = false;
+        return false
       }
     },
 
@@ -54,12 +116,12 @@ export  const useUserStore = defineStore('user',{
           localStorage.removeItem('token');
           return true
         }catch (error) {
-          this.errorMessage = "Something went wrong, please try again";
+          this.errorMessage = "Une erreur est survenue, veuillez réessayer";
           this.loading=false;
           return false;
         }
       }
-      this.errorMessage = "Something went wrong, please try again";
+      this.errorMessage = "Une erreur est survenue, veuillez réessayer";
       return false;
     }
 

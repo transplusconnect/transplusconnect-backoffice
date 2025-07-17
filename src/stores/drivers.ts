@@ -62,10 +62,10 @@ export const useDriverStore = defineStore('drivers', {
       }
     },
 
-    async rejectSubmission(id:string):Promise<boolean> {
+    async rejectSubmission(id:string,comment:string):Promise<boolean> {
       this.loading = true;
       try {
-        const apiResponse = await axios.patch(`/transporters/${id}/deactivate`, {id:id});
+        const apiResponse = await axios.patch(`/transporters/${id}/deactivate`, {reason:comment});
         this.loading = false;
         if (apiResponse.status === 200) {
           return true;
@@ -101,10 +101,14 @@ export const useDriverStore = defineStore('drivers', {
     async search(search: string): Promise<Driver[]> {
       this.loading = true;
       try {
-        const apiResponse = await axios.get(`/users/search`,{data:{search:search,type:"Driver"}});
+        const query = {
+          search:search,
+          type:"Driver"
+        }
+        const apiResponse = await axios.get(`/users/search`,{params:query});
         this.loading = false;
         if (apiResponse.status === 200) {
-          return apiResponse.data.data;
+          return apiResponse.data;
         }else {
           this.errorMessage = "Une erreur s'est produite";
           return Promise.reject();

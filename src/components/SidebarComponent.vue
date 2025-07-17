@@ -38,63 +38,63 @@ const userStore = useUserStore();
 // Menu items.
 const items = [
   {
-    title: 'Analytics',
+    title: 'Statistiques',
     url: '/',
     icon: BarChart3,
   },
   {
-    title: 'User Management',
+    title: 'Gestion des utilisateurs',
     url: '/users',
     icon: Users,
   },
   {
-    title: 'Driver Validation',
+    title: 'Validation des tranporteurs',
     url: '/driver-validation',
     icon: UserCheck,
   },
   {
-    title: 'Orders & Delivery',
-    url: '#',
+    title: 'Commandes & livraisons',
+    url: '/orders',
     icon: Package,
   },
-  {
+  /*{
     title: 'Geolocation & Logistics',
     url: '#',
     icon: MapPin,
-  },
+  },*/
   {
-    title: 'Payments & Earnings',
-    url: '#',
+    title: 'Paiements & Revenues ',
+    url: '/payments',
     icon: CreditCard,
   },
   {
-    title: 'Feedback & Ratings',
-    url: '#',
+    title: 'Commentaires & Evaluations',
+    url: '/reviews',
     icon: Star,
   },
-  {
-    title: 'Push Notifications',
+  /*{
+    title: 'Notifications Push',
     url: '#',
     icon: Bell,
-  },
-  {
+  },*/
+  /*{
     title: 'Settings & Config',
     url: '#',
     icon: Settings,
-  },
+  },*/
   {
-    title: 'Access Control',
-    url: '#',
+    title:"Contrôle d'accès",
+    url: '/access',
     icon: Shield,
   },
-  {
+  /*{
     title: 'Support & Tickets',
     url: '#',
     icon: HelpCircle,
-  },
+  },*/
   {
-    title: 'Promo Codes',
-    url: '#',
+    title: 'Codes Promo',
+    url: '/promotions',
     icon: Tag,
   },
 ]
@@ -121,7 +121,7 @@ onMounted(()=>{
   if (current) {
     currentPage.value = current?.title
   }else{
-    toast.error('An error occurred',{
+    toast.error('Une erreur est survenue',{
       richColors : true,
     })
   }
@@ -136,7 +136,7 @@ onMounted(()=>{
         <img src="@/assets/images/logo.png" alt="TransplusConnect" class="w-10 h-10 object-cover"  />
         <div class="flex flex-col">
           <span class="text-white font-semibold text-lg">TransplusConnect</span>
-          <span class="text-gray-400 text-sm">Admin Dashboard</span>
+          <span class="text-gray-400 text-sm">Tableau de bord</span>
         </div>
       </div>
     </SidebarHeader>
@@ -175,8 +175,8 @@ onMounted(()=>{
           </h1>
         </div>
         <div class="flex items-center gap-4">
-          <Button variant="ghost" size="icon" className="text-white hover:bg-gray-800">
-            <Bell className="h-5 w-5" />
+          <Button variant="ghost" size="icon" class="text-white hover:bg-gray-800">
+            <Bell class="h-5 w-5" />
           </Button>
          <div class="bg-gray-700 rounded-full backdrop-blur-lg m-2">
           <div class="text-white m-2">{{getCurrentUserInitials()}}</div>
