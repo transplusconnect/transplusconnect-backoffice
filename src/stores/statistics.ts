@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import axios from 'axios'
-import type { FrequencyStats, Statistics } from '@/models/statistics.ts'
+import type { FrequencyStats, PercentageStats, Statistics } from '@/models/statistics.ts'
 
 export const useStatsStore = defineStore('stats', {
   state(){
@@ -32,8 +32,10 @@ export const useStatsStore = defineStore('stats', {
     async getOrderFrequency(frequency?:'monthly'|'weekly'|'today'):Promise<FrequencyStats[]>{
       this.loading  = true;
       try {
-        const query = frequency ?? 'monthly';
-        const apiResponse = await  axios.get('stats/order-frequency',{data:query});
+        const query = {
+          period:frequency ?? 'monthly',
+        };
+        const apiResponse = await  axios.get('stats/order-frequency',{params:query});
         this.loading  = false;
         if (apiResponse.status === 200) {
           return apiResponse.data.data;
@@ -48,11 +50,13 @@ export const useStatsStore = defineStore('stats', {
       }
     },
 
-    async getInsuranceUsageFrequency(frequency?:'monthly'|'weekly'|'today'):Promise<FrequencyStats[]>{
+    async getInsuranceUsagePercentage(frequency?:'monthly'|'weekly'|'today'):Promise<PercentageStats>{
       this.loading  = true;
       try {
-        const query = frequency ?? 'monthly';
-        const apiResponse = await  axios.get('stats/insurance-usage-frequency',{data:query});
+        const query = {
+          period:frequency ?? 'monthly'
+        };
+        const apiResponse = await  axios.get('stats/insurance-usage-percentage',{params:query});
         this.loading  = false;
         if (apiResponse.status === 200) {
           return apiResponse.data.data;
@@ -66,7 +70,5 @@ export const useStatsStore = defineStore('stats', {
         return Promise.reject();
       }
     }
-
-
   }
 })
