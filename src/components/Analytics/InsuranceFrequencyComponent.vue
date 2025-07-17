@@ -9,21 +9,28 @@ import {
 import { Pie } from 'vue-chartjs'
 import { computed, defineProps } from 'vue'
 import type {ChartOptions} from 'chart.js'
+import type { PercentageStats } from '@/models/statistics.ts'
 
 ChartJS.register(Title, Tooltip, Legend, ArcElement)
 
 const props = defineProps<{
   title?: string
-  data: { label: string; value: number; color: string }[]
+  data: PercentageStats
 }>()
 
 
 const chartData = computed(() => ({
-  labels: props.data.map((d) => d.label),
+  labels: [
+    'Assurance Prémium',
+    'Assurance de Base'
+  ],
   datasets: [
     {
-      data: props.data.map((d) => d.value),
-      backgroundColor: props.data.map((d) => d.color),
+      data: [
+        props.data.insurance_percentage,
+        props.data.non_insurance_percentage
+      ],
+      backgroundColor: ["#FF7300","#FFA500"],
       borderWidth: 1,
     },
   ],

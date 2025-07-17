@@ -53,6 +53,11 @@ const router = createRouter({
           path:'access',
           name:'access',
           component:()=>import('../components/access_control/AccessControlManagement.vue')
+        },
+        {
+          path:'notifications',
+          name:'notifications',
+          component:()=>import('../components/notifications/NotificationsManagement.vue')
         }
       ]
     },

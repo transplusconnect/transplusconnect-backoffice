@@ -12,3 +12,8 @@ export interface FrequencyStats {
   x:string;
   y:number;
 }
+
+export interface PercentageStats {
+  insurance_percentage:number;
+  non_insurance_percentage:number;
+}

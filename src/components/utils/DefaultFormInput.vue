@@ -37,7 +37,7 @@ onMounted(initPassword)
 <template>
   <FormField v-slot="{ componentField }" :name="name" >
     <FormItem class="w-full">
-      <FormLabel>
+      <FormLabel class="text-gray-300">
         <div > {{label}}</div>
       </FormLabel>
       <FormControl>

@@ -72,11 +72,11 @@ const items = [
     url: '/reviews',
     icon: Star,
   },
-  /*{
+  {
     title: 'Notifications Push',
-    url: '#',
+    url: '/notifications',
     icon: Bell,
-  },*/
+  },
   /*{
     title: 'Settings & Config',
     url: '#',

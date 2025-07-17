@@ -2,7 +2,7 @@
 
 import DashboardShell from '@/components/utils/DashboardShell.vue'
 import PageHeader from '@/components/utils/PageHeader.vue'
-import { computed, onMounted, ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import {
   Select,
   SelectContent,
@@ -10,20 +10,21 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import type { FrequencyStats, Statistics } from '@/models/statistics.ts'
+import type { FrequencyStats, PercentageStats, Statistics } from '@/models/statistics.ts'
 import { useStatsStore } from '@/stores/statistics.ts'
 import ErrorMessageToast from '@/components/utils/ErrorMessageToast.vue'
 import KPICard from '@/components/utils/KPICard.vue'
 import { Clock, DollarSign, Package, TrendingUp, Truck, Users } from 'lucide-vue-next'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import OrderFrequencyComponent from '@/components/Analytics/OrderFrequencyComponent.vue'
+import InsuranceFrequencyComponent from '@/components/Analytics/InsuranceFrequencyComponent.vue'
 
 const statsStore = useStatsStore();
 
 const frequency = ref<'monthly'|'weekly'|'today'>('monthly');
 const stats = ref<Statistics>();
 const orderFrequency = ref<FrequencyStats[]>();
-const insuranceFrequency = ref<FrequencyStats[]>();
+const insuranceFrequency = ref<PercentageStats>();
 const showErrorMessage = ref<boolean>(false);
 const errorMessage = ref<string>('');
 
@@ -51,7 +52,7 @@ const getOrderFrequency =async () => {
 const getInsuranceFrequency =async () => {
   showErrorMessage.value = false;
   errorMessage.value = '';
-  insuranceFrequency.value = await statsStore.getInsuranceUsageFrequency(frequency.value);
+  insuranceFrequency.value = await statsStore.getInsuranceUsagePercentage(frequency.value);
   if (statsStore.errorMessage ){
     errorMessage.value = statsStore.errorMessage;
     showErrorMessage.value = true;
@@ -97,10 +98,10 @@ onMounted(async () => {
 
       <div v-if="stats" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <KPICard title="Total Clients" :value="stats.clients_count"  :icon="Users" />
-          <KPICard title="Total Drivers" :value="stats.drivers_count" :icon="Truck" />
-          <KPICard title="Total Orders" :value="stats.orders_count" :icon="Package" />
-          <KPICard title="Active Deliveries" :value="stats.orders_in_delivery_count" :icon="TrendingUp" />
-          <KPICard title="Avg Delivery Time" :value="stats.average_delivery_time" :icon="Clock" />
+          <KPICard title="Total Chauffeurs" :value="stats.drivers_count" :icon="Truck" />
+          <KPICard title="Total Commandes" :value="stats.orders_count" :icon="Package" />
+          <KPICard title="Livraisons actives" :value="stats.orders_in_delivery_count" :icon="TrendingUp" />
+          <KPICard title="Temps moyen de livraison" :value="stats.average_delivery_time" :icon="Clock" />
           <KPICard title="Revenue mensuelle" :value="stats.monthly_revenue??'0€'" :icon="DollarSign"/>
           <KPICard title="Commissions Plateforme" :value="stats.platform_commission??'0€'" :icon="TrendingUp"/>
       </div>
@@ -126,7 +127,7 @@ onMounted(async () => {
           <CardContent>
             <div class="h-64">
               <div v-if="insuranceFrequency" class="w-full h-full">
-                <OrderFrequencyComponent :data="insuranceFrequency"/>
+                <InsuranceFrequencyComponent :data="insuranceFrequency"/>
               </div>
             </div>
           </CardContent>
