@@ -56,14 +56,9 @@ const chartOptions: ChartOptions<'pie'> = {
 </script>
 
 <template>
-  <div class="rounded-lg border border-gray-700 bg-card  p-4 w-full">
-    <h1 class="text-2xl font-bold tracking-tight">User Statistics</h1>
-    <p class="text-sm text-gray-400 mb-4">Breakdown by user activity</p>
-
-    <div  class="mb-4 h-[320px]" >
+    <div  class=" h-64" >
       <Pie :data="chartData" :options="chartOptions" />
     </div>
-  </div>
 </template>
 
 <style scoped>

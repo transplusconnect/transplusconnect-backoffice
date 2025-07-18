@@ -70,6 +70,16 @@ showErrorMessage.value = false;
 reviews.value = await reviewStore.search(searchQuery.value,starFilter.value);
 }
 
+const formatDate=(dateString: string)=>{
+  const date = new Date(dateString);
+  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-based
+  const year = String(date.getFullYear()).slice(-2); // Get last 2 digits
+
+  return `${day}-${month}-${year}`;
+}
+
+
 const reviewData = computed(()=>{
 if (reviews.value){
   let data = [];
@@ -78,7 +88,7 @@ if (reviews.value){
       reviewer: review.user?`${review.user.first_name} ${review.user.last_name}`:'_',
       rating: review.rating,
       comment: review.content.length>46?review.content.slice(0,45)+'...':review.content,
-      date: review.created_at??'_',
+      date: review.created_at?formatDate(review.created_at.toString()):'_',
       order:review.order?review.order.code:'_'
     })
   });
