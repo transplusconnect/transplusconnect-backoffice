@@ -13,7 +13,9 @@ export const usePromotionStore = defineStore('promotions',{
 
   actions:{
     async getPromotions():Promise<void>{
-      this.loading = true
+      this.loading = true;
+      this.errorMessage = null
+      this.errorMessage = null
       try {
         const apiResponse = await axios.get('/promotions');
         this.loading = false;
@@ -32,6 +34,7 @@ export const usePromotionStore = defineStore('promotions',{
 
     async createPromotion(code:string,discount:number,available_usage?:number,start?:string,end?:string,):Promise<boolean>{
       this.loading=true;
+      this.errorMessage = null
       try {
         const query:{[key:string]:string|number} = {
           code:code,
@@ -58,6 +61,7 @@ export const usePromotionStore = defineStore('promotions',{
 
     async checkAvailablePromotionCode(code:string):Promise<boolean>{
       this.loading=true;
+      this.errorMessage = null
       try {
         const apiResponse = await axios.get(`/promotions/check/${code}`);
         if(apiResponse.status === 200){

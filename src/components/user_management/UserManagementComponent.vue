@@ -4,14 +4,15 @@ import PageHeader from '@/components/utils/PageHeader.vue'
 import { Tabs, TabsList, TabsContent, TabsTrigger } from '@/components/ui/tabs'
 import FilterBar from '@/components/utils/FilterBar.vue'
 import DataTable from '@/components/utils/DataTable.vue'
-import { computed, h, onMounted, ref } from 'vue'
-import type { Driver } from '@/models/driver.ts'
+import {computed, h, onMounted, ref, watch} from 'vue'
 import type { AppUser } from '@/models/appUser.ts'
 import { useAppUserStore } from '@/stores/appUsers.ts'
 import { useDriverStore } from '@/stores/drivers.ts'
 import StatusBadge from '@/components/utils/StatusBadge.vue'
 import DashboardShell from '@/components/utils/DashboardShell.vue'
 import ErrorMessageToast from '@/components/utils/ErrorMessageToast.vue'
+import CreateUserDialog from "@/components/user_management/CreateUserDialog.vue";
+import ActionButtons from '@/components/user_management/ActionButtons.vue'
 
 const clientColumns = [
   { key: "name", label: "Nom" },
@@ -19,13 +20,10 @@ const clientColumns = [
   { key: "phone", label: "Téléphone" },
   { key: "orders", label: "Total Commandes" },
   { key: "lastOrder", label: "Dernière Commande" },
-  /*
-    TODO: Implement action buttons
-    { key: "actions",
+  { key: "actions",
     label: "Actions",
-    component:({value})=>h(ActionButtons,{id:value})
+    component:({value})=>h(ActionButtons,{user:value})
   },
-   */
 
 ]
 const driverColumns = [
@@ -38,22 +36,19 @@ const driverColumns = [
   },
   { key: "documents", label: "Documents" },
   { key: "earnings", label: "Revenus" },
-  /*
-    TODO: Implement action buttons
-    {
+  {
     key: "actions",
     label: "Actions",
-    component:({value})=>h(DriversActionButtons,{id:value})
+    component:({value})=>h(ActionButtons,{user:value.user,driver:value.driver}),
   },
 
-   */
 
 ]
 const appUserStore = useAppUserStore();
 const driverStore = useDriverStore();
 
 const users = ref<AppUser[]>();
-const drivers = ref<Driver[]>();
+const drivers = ref<AppUser[]>();
 const errorMessage = ref<string>("");
 const  showErrorMessage =ref(false);
 const clientsData = ref<any[]>([]);
@@ -62,18 +57,16 @@ const tab = ref("clients");
 
 const getUsers = async () => {
   showErrorMessage.value = false;
-  users.value = await appUserStore.getUsers();
+  await appUserStore.getUsers();
   if (appUserStore.errorMessage) {
     errorMessage.value = appUserStore.errorMessage;
     showErrorMessage.value = true;
-  }else {
-    await getClientData();
   }
 }
 
 const getDrivers = async () => {
   showErrorMessage.value = false;
-  drivers.value = await driverStore.getDrivers();
+  await appUserStore.getDriverAccounts();
   if (driverStore.errorMessage) {
     errorMessage.value = driverStore.errorMessage;
     showErrorMessage.value = true;
@@ -96,7 +89,7 @@ const getClientData = async () => {
     for (const user of users.value) {
       const orders = await getUserOrders(user.id);
       clientsData.value.push({
-        actions:user.id,
+        actions:user,
         name: `${user.first_name} ${user.last_name}`,
         email: user.email,
         phone: user.phone_number,
@@ -113,12 +106,12 @@ const driverData = computed(()=>{
     drivers.value.forEach((driver) => {
       console.log(driver);
       data.push({
-        actions:driver.id,
-        name: `${driver.user.first_name} ${driver.user.last_name}`,
-        email: driver.user.email,
-        status: driver.is_account_validated ? "Approuvé":"Rejeté",
-        documents: "Complet",
-        earnings: driver.balance?? "O€",
+        actions:{driver:driver.transporter, user:driver},
+        name: `${driver.first_name} ${driver.last_name}`,
+        email: driver.email,
+        status: driver.transporter ? driver.transporter.is_account_validated? "Approuvé":"Rejeté":"Non-soumis",
+        documents: driver.transporter?"Complet":"Non-soumis",
+        earnings: driver.transporter? driver.transporter.balance??"O€":"_",
       })
     })
     return data
@@ -139,7 +132,7 @@ const searchUser = async (term:string) => {
 }
 
 const searchDriver = async (term:string) => {
-  drivers.value = await  driverStore.search(term);
+  drivers.value = await  appUserStore.searchUser(term);
   if (driverStore.errorMessage) {
     await getDrivers();
     errorMessage.value = driverStore.errorMessage;
@@ -161,17 +154,24 @@ onMounted(async () => {
   await getDrivers();
 })
 
+watch(()=>appUserStore.users,(newUsers)=>{
+  if (newUsers){
+    users.value=newUsers;
+    getClientData();
+  }
+})
+
+watch(()=>appUserStore.drivers,(newDrivers)=>{
+  if (newDrivers) drivers.value = newDrivers;
+})
+
 </script>
 
 <template>
   <error-message-toast :show-toast="showErrorMessage" :message="errorMessage"/>
   <DashboardShell>
     <PageHeader title="Gestion des Utilisateurs">
-      <!--TODO: Add user -->
-     <!-- <Button class="bg-[#FF7300] hover:bg-[#e6670a] text-white">
-        <Plus class="h-4 w-4 mr-2" />
-        Ajouter utilisateur
-      </Button>-->
+     <CreateUserDialog/>
     </PageHeader>
 
     <Tabs default-value="clients" v-model="tab" class="space-y-4">

@@ -15,6 +15,7 @@ export const useDriverStore = defineStore('drivers', {
   actions: {
     async getDrivers():Promise<Driver[]>{
       this.loading = true;
+      this.errorMessage = null
       try {
         const apiResponse = await axios.get('/transporters');
         this.loading = false;
@@ -33,6 +34,7 @@ export const useDriverStore = defineStore('drivers', {
 
     async getValidationRequest():Promise<Driver[]>{
       this.loading = true;
+      this.errorMessage = null
       const drivers=  await this.getDrivers();
       if (this.errorMessage) {
         return Promise.reject();
@@ -46,6 +48,7 @@ export const useDriverStore = defineStore('drivers', {
 
     async getDriver(id:string):Promise<Driver>{
       this.loading = true;
+      this.errorMessage = null
       try {
         const apiResponse = await axios.get(`/transporters/${id}`);
         this.loading = false;
@@ -62,8 +65,27 @@ export const useDriverStore = defineStore('drivers', {
       }
     },
 
+    async getUserDriver(id:string):Promise<Driver>{
+      this.loading = true;
+      this.errorMessage = null
+      try {
+        const apiResponse = await axios.get(`/users/${id}/transporter`,);
+        if (apiResponse.status === 200) {
+          return apiResponse.data.data;
+        } else {
+          this.errorMessage = "Une erreur s'est produite";
+          return Promise.reject();
+        }
+      }catch (e){
+        this.errorMessage = "Une erreur s'est produite";
+        this.loading = false;
+        return Promise.reject();
+      }
+    },
+
     async rejectSubmission(id:string,comment:string):Promise<boolean> {
       this.loading = true;
+      this.errorMessage = null
       try {
         const apiResponse = await axios.patch(`/transporters/${id}/deactivate`, {reason:comment});
         this.loading = false;
@@ -82,6 +104,7 @@ export const useDriverStore = defineStore('drivers', {
 
     async acceptSubmission(id:string):Promise<boolean> {
       this.loading = true;
+      this.errorMessage = null
       try {
         const apiResponse = await axios.post(`/transporters/${id}/validate`, {id:id});
         this.loading = false;
@@ -95,28 +118,6 @@ export const useDriverStore = defineStore('drivers', {
         this.errorMessage = "Echec de l'opération, veuillez réessayer";
         this.loading = false;
         return false
-      }
-    },
-
-    async search(search: string): Promise<Driver[]> {
-      this.loading = true;
-      try {
-        const query = {
-          search:search,
-          type:"Driver"
-        }
-        const apiResponse = await axios.get(`/users/search`,{params:query});
-        this.loading = false;
-        if (apiResponse.status === 200) {
-          return apiResponse.data;
-        }else {
-          this.errorMessage = "Une erreur s'est produite";
-          return Promise.reject();
-        }
-      }catch (e){
-        this.errorMessage = "Une erreur s'est produite";
-        this.loading = false;
-        return Promise.reject();
       }
     },
 

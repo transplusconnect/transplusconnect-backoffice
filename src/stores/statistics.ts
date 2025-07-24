@@ -13,6 +13,7 @@ export const useStatsStore = defineStore('stats', {
   actions:{
     async getStats() :Promise<Statistics>{
       this.loading  = true;
+      this.errorMessage = null
       try {
         const apiResponse = await  axios.get('stats');
         this.loading  = false;
@@ -31,6 +32,7 @@ export const useStatsStore = defineStore('stats', {
 
     async getOrderFrequency(frequency?:'monthly'|'weekly'|'today'):Promise<FrequencyStats[]>{
       this.loading  = true;
+      this.errorMessage = null
       try {
         const query = {
           period:frequency ?? 'monthly',
@@ -52,6 +54,7 @@ export const useStatsStore = defineStore('stats', {
 
     async getInsuranceUsagePercentage(frequency?:'monthly'|'weekly'|'today'):Promise<PercentageStats>{
       this.loading  = true;
+      this.errorMessage = null
       try {
         const query = {
           period:frequency ?? 'monthly'

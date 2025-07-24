@@ -13,6 +13,7 @@ export const  useOrderStore = defineStore('orders', {
   actions:{
     async getOrders(): Promise<Order[]>{
       this.loading = true
+      this.errorMessage = null
       try {
         const apiResponse = await axios.get('/orders');
         this.loading = false
@@ -30,6 +31,7 @@ export const  useOrderStore = defineStore('orders', {
 
     async searchOrder(term?:string,status?:string, start?:string, end?:string):Promise<Order[]>{
       this.loading = true;
+      this.errorMessage = null
       try {
         const query : {[key:string]:string} = {};
         if (term) query.search = term;
