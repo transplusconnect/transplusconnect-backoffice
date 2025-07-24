@@ -1,4 +1,4 @@
-import * as z from 'zod'
+import type { Driver } from '@/models/driver.ts'
 
 export interface AppUser {
   id:           string;
@@ -8,14 +8,6 @@ export interface AppUser {
   role:         string;
   phone_number: string;
   verified:     number;
+  transporter?: Driver;
 }
 
-export const appUserSchema = z.object({
-  id: z.string(),
-  last_name: z.string(),
-  first_name: z.string(),
-  email: z.string().email(),
-  role: z.string(),
-  phone_number: z.string(),
-  verified: z.number()
-})

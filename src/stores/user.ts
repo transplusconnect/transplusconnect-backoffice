@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import type {User} from "@/models/user.ts";
+import type { User } from '@/models/user.ts'
 import axios from "axios";
 
 export  const useUserStore = defineStore('user',{
@@ -15,6 +15,7 @@ export  const useUserStore = defineStore('user',{
   actions:{
     async getCurrentUser():Promise<boolean>{
       this.loading=true
+      this.errorMessage = null
       if (localStorage.getItem('token')){
         try {
           const apiResponse = await axios.get('admins/me')
@@ -31,6 +32,7 @@ export  const useUserStore = defineStore('user',{
 
     async login(email: string, password: string): Promise<boolean>{
       this.loading=true;
+      this.errorMessage = null
       try{
         const query = {
           email: email,
@@ -49,6 +51,7 @@ export  const useUserStore = defineStore('user',{
 
     async getUsers(): Promise<void>{
       this.loading=true;
+      this.errorMessage = null
       try {
         const apiResponse = await axios.get('/admins')
         if(apiResponse.status === 200){
@@ -66,6 +69,7 @@ export  const useUserStore = defineStore('user',{
 
     async createAdmin(username:string, email:string, password:string):Promise<boolean>{
       this.loading=true;
+      this.errorMessage = null
       try {
         const query = {
           username: username,
@@ -88,6 +92,7 @@ export  const useUserStore = defineStore('user',{
 
     async createManager (username:string, email:string, password:string):Promise<boolean>{
       this.loading=true;
+      this.errorMessage = null
       try {
         const query = {
           username: username,
@@ -110,6 +115,7 @@ export  const useUserStore = defineStore('user',{
 
     async logout():Promise<boolean>{
       this.loading=true;
+      this.errorMessage = null
       if (localStorage.getItem('token')){
         try {
           await  axios.post('admins/logout');

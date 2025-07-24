@@ -11,6 +11,7 @@ export const useNotificationStore = defineStore('notifications', {
   actions: {
     async createNotification(title:string,message:string,userType?:string):Promise<boolean>{
       this.loading=true;
+      this.errorMessage = null
       try {
         const query:{[key:string]:string} = {
           title:title,

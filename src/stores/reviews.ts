@@ -13,6 +13,7 @@ export const useReviewStore = defineStore('reviews', {
   actions:{
     async getReviews():Promise<Review[]>{
       this.loading=true;
+      this.errorMessage = null
       try {
         const apiResponse = await axios.get('/reviews');
         if(apiResponse.status === 200){
@@ -29,6 +30,7 @@ export const useReviewStore = defineStore('reviews', {
 
     async search(term?:string,stars?:number,start?:string, end?:string):Promise<Review[]>{
       this.loading=true;
+      this.errorMessage = null
       try {
         const query :{[key:string]:string|number} = {
           user_type:'Client'

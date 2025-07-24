@@ -14,6 +14,7 @@ export const usePaymentStore = defineStore('payments', {
   actions: {
     async getPayments() : Promise<Payment[]> {
       this.loading = true;
+      this.errorMessage = null
       try {
         const apiResponse = await axios.get('/payments')
         this.loading = false;
@@ -32,6 +33,7 @@ export const usePaymentStore = defineStore('payments', {
 
     async getPayouts(): Promise<Payout[]> {
       this.loading = true;
+      this.errorMessage = null
       try {
         const apiResponse = await axios.get('/payments/payouts')
         this.loading = false;
@@ -50,6 +52,7 @@ export const usePaymentStore = defineStore('payments', {
 
     async searchPayouts(term:string, start?:string, end?:string): Promise<Payout[]> {
       this.loading = true;
+      this.errorMessage = null
       try {
         const query:{search:string, start_date?:string, end_date?:string} = {
           search:term,
