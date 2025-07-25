@@ -30,6 +30,11 @@ const router = createRouter({
           component:()=>import('../components/user_management/UserManagementComponent.vue')
         },
         {
+          path:'users/:id',
+          name:'driver-details',
+          component:()=>import('../components/user_management/UserDetailsComponent.vue')
+        },
+        {
           path:'payments',
           name:'payments',
           component:()=>import('../components/payments/PaymentsComponent.vue')

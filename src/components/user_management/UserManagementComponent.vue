@@ -13,6 +13,7 @@ import DashboardShell from '@/components/utils/DashboardShell.vue'
 import ErrorMessageToast from '@/components/utils/ErrorMessageToast.vue'
 import CreateUserDialog from "@/components/user_management/CreateUserDialog.vue";
 import ActionButtons from '@/components/user_management/ActionButtons.vue'
+import DriversActionButtons from '@/components/user_management/DriversActionButtons.vue'
 
 const clientColumns = [
   { key: "name", label: "Nom" },
@@ -39,7 +40,7 @@ const driverColumns = [
   {
     key: "actions",
     label: "Actions",
-    component:({value})=>h(ActionButtons,{user:value.user,driver:value.driver}),
+    component:({value})=>h(DriversActionButtons,{driver:value.driver}),
   },
 
 
@@ -104,7 +105,6 @@ const driverData = computed(()=>{
   if (drivers.value){
     const data = [];
     drivers.value.forEach((driver) => {
-      console.log(driver);
       data.push({
         actions:{driver:driver.transporter, user:driver},
         name: `${driver.first_name} ${driver.last_name}`,

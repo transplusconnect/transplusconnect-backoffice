@@ -119,7 +119,8 @@ onMounted(async () => {
             </div>
           </CardContent>
         </Card>
-
+        <!--
+        TODO : Should be unlocked in future versions
         <Card class="bg-gray-900 border-gray-800">
           <CardHeader>
             <CardTitle clas="text-white">Utilisations des Assurances</CardTitle>
@@ -131,7 +132,7 @@ onMounted(async () => {
               </div>
             </div>
           </CardContent>
-        </Card>
+        </Card>-->
       </div>
   </DashboardShell>
 </template>
