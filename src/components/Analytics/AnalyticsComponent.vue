@@ -17,7 +17,6 @@ import KPICard from '@/components/utils/KPICard.vue'
 import { Clock, DollarSign, Package, TrendingUp, Truck, Users } from 'lucide-vue-next'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import OrderFrequencyComponent from '@/components/Analytics/OrderFrequencyComponent.vue'
-import InsuranceFrequencyComponent from '@/components/Analytics/InsuranceFrequencyComponent.vue'
 
 const statsStore = useStatsStore();
 

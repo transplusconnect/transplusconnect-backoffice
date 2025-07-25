@@ -3,7 +3,7 @@
 import { Dialog, DialogContent, DialogHeader,DialogTitle,DialogDescription,DialogTrigger } from '@/components/ui/dialog'
 import {Label} from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
-import { onMounted, ref, watch } from 'vue'
+import { ref, watch } from 'vue'
 import {Eye, MessageSquare,User, Clock} from 'lucide-vue-next'
 import type {Notification} from '@/models/notification.ts'
 import { Badge } from '@/components/ui/badge'
