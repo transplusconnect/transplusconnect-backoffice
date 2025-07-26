@@ -17,7 +17,6 @@ import KPICard from '@/components/utils/KPICard.vue'
 import { Clock, DollarSign, Package, TrendingUp, Truck, Users } from 'lucide-vue-next'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import OrderFrequencyComponent from '@/components/Analytics/OrderFrequencyComponent.vue'
-import InsuranceFrequencyComponent from '@/components/Analytics/InsuranceFrequencyComponent.vue'
 
 const statsStore = useStatsStore();
 
@@ -119,7 +118,8 @@ onMounted(async () => {
             </div>
           </CardContent>
         </Card>
-
+        <!--
+        TODO : Should be unlocked in future versions
         <Card class="bg-gray-900 border-gray-800">
           <CardHeader>
             <CardTitle clas="text-white">Utilisations des Assurances</CardTitle>
@@ -131,7 +131,7 @@ onMounted(async () => {
               </div>
             </div>
           </CardContent>
-        </Card>
+        </Card>-->
       </div>
   </DashboardShell>
 </template>

@@ -9,16 +9,13 @@
     DialogTrigger
   } from '@/components/ui/dialog'
   import {onMounted, ref} from 'vue'
-  import {Eye,UserCheck, Shield, MapPin} from 'lucide-vue-next'
+  import {Eye,UserCheck, Shield} from 'lucide-vue-next'
   import {Badge} from "@/components/ui/badge";
-  import type {Driver} from "@/models/driver.ts";
-  import StatusBadge from "@/components/utils/StatusBadge.vue";
   import {Button} from "@/components/ui/button";
   import {Separator} from "@/components/ui/separator";
 
   const props = defineProps<{
     user: AppUser;
-    driver?:Driver;
   }>();
 
   const isDriver = ref<boolean>();
@@ -96,56 +93,6 @@
             </div>
           </div>
         </div>
-
-
-      <div v-if="isDriver && driver">
-        <Separator class="bg-gray-700" />
-
-        <div>
-          <h3 class="text-white font-medium mb-3 flex items-center gap-2">
-            <UserCheck class="h-4 w-4" />
-            Statut du Chauffeur
-          </h3>
-          <div class="grid grid-cols-2 gap-4">
-            <div>
-              <Label class="text-gray-300">Statut de validation</Label>
-              <StatusBadge
-                :status='driver.is_account_validated ? "Approuvé": "En Attente"'
-              />
-            </div>
-            <div>
-              <Label class="text-gray-300">Solde</Label>
-              <p class="text-white font-medium">{{ driver.balance }}</p>
-            </div>
-          </div>
-        </div>
-
-        <Separator class="bg-gray-700" />
-        <div>
-          <h3 class="text-white font-medium mb-3 flex items-center gap-2">
-            <MapPin class="h-4 w-4" />
-            Adresse
-          </h3>
-          <div class="grid grid-cols-2 gap-4">
-            <div>
-              <Label class="text-gray-300">Adresse ligne 1</Label>
-              <p class="text-white font-medium">{{  driver.address_line_1 ?? "Non spécifié" }}</p>
-            </div>
-            <div>
-              <Label class="text-gray-300">Adresse ligne 2</Label>
-              <p class="text-white font-medium">{{ driver.address_line_2 ?? "Non spécifié" }}</p>
-            </div>
-            <div>
-              <Label class="text-gray-300">Ville</Label>
-              <p class="text-white font-medium">{{ driver.city }}</p>
-            </div>
-            <div>
-              <Label class="text-gray-300">Code postal</Label>
-              <p class="text-white font-medium">{{ driver.postal_code }}</p>
-            </div>
-          </div>
-        </div>
-      </div>
 
     </div>
 

@@ -3,10 +3,8 @@ import {
   BarChart3,
   Bell,
   CreditCard,
-  HelpCircle,
-  MapPin,
   Package,
-  Settings, Shield, Star, Tag,
+  Shield, Star, Tag,
   UserCheck,
   Users,
   Menu
@@ -22,10 +20,12 @@ import {
   SidebarMenuItem, useSidebar
 } from '@/components/ui/sidebar'
 import { useRoute, useRouter } from 'vue-router'
-import { onMounted, ref } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 import { toast } from 'vue-sonner'
 import { Button } from '@/components/ui/button'
 import {useUserStore} from "@/stores/user.ts";
+import UserMenu from '@/components/utils/UserMenu.vue'
+import type { User } from '@/models/user.ts'
 
 
 const router = useRouter()
@@ -99,6 +99,8 @@ const items = [
   },
 ]
 
+const user = ref<User>();
+
 const redirectTo = (url: string, title: string) => {
   currentPage.value = title;
   router.push(url)
@@ -126,6 +128,12 @@ onMounted(()=>{
     })
   }
 
+})
+
+watch(()=>userStore.user, (newUser) => {
+  if (newUser) {
+    user.value = newUser
+  }
 })
 </script>
 
@@ -178,9 +186,7 @@ onMounted(()=>{
           <Button variant="ghost" size="icon" class="text-white hover:bg-gray-800">
             <Bell class="h-5 w-5" />
           </Button>
-         <div class="bg-gray-700 rounded-full backdrop-blur-lg m-2">
-          <div class="text-white m-2">{{getCurrentUserInitials()}}</div>
-         </div>
+          <user-menu :user="user" :initials="getCurrentUserInitials()" />
         </div>
       </div>
     </header>

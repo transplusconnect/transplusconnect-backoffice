@@ -34,6 +34,25 @@ export const useAppUserStore = defineStore('appUserStore', {
       }
     },
 
+    async getUser(id:string):Promise<AppUser>{
+      this.loading=true;
+      try {
+        const apiResponse = await  axios.get(`/users/${id}`);
+        this.loading = false;
+        if (apiResponse.status === 200) {
+          return apiResponse.data.data;
+        }else {
+          this.errorMessage = "Une erreur s'est produite";
+          return Promise.reject();
+        }
+      }catch(e){
+        this.errorMessage = "Une erreur s'est produite";
+        this.loading = false;
+        return Promise.reject();
+      }
+    },
+
+
     async getUserOrders(id:string):Promise<Order[]> {
       this.loading = true;
       this.errorMessage = null

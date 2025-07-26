@@ -7,7 +7,6 @@ import DataTable from '@/components/utils/DataTable.vue'
 import CreateAdminDialog from '@/components/access_control/CreateAdminDialog.vue'
 import { computed, h, onMounted, ref, watch } from 'vue'
 import StatusBadge from '@/components/utils/StatusBadge.vue'
-import ActionButtons from '@/components/access_control/ActionButtons.vue'
 import { useUserStore } from '@/stores/user.ts'
 import type { User } from '@/models/user.ts'
 import ErrorMessageToast from '@/components/utils/ErrorMessageToast.vue'
@@ -25,11 +24,13 @@ const adminColumns = [
     label: "Statut",
     component:({value})=>h(StatusBadge,{status:value})
   },
+  /*
+  TODO: Implement actions
   {
     key: "actions",
     label: "Actions",
     component:ActionButtons
-  },
+  },*/
 ]
 
 const userStore = useUserStore();
