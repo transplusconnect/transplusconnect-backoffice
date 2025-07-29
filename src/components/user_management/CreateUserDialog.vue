@@ -31,7 +31,7 @@ const formSchema = toTypedSchema(z.object({
   role:z.string({required_error:"Requis"}),
 }))
 
-const {handleSubmit}  = useForm({
+const {handleSubmit, resetForm }  = useForm({
   validationSchema: formSchema,
 })
 
@@ -54,12 +54,12 @@ const createUser = (handleSubmit (  async (values) =>{
     showSuccessMessage.value = true;
     await userStore.getUsers();
     await userStore.getDriverAccounts();
-    open.value = false;
   }else{
     loading.value = false;
     errorMessage.value = "Une erreur s'est produite, veuillez réessayer";
     showErrorMessage.value = true;
   }
+  resetForm();
 } ))
 </script>
 

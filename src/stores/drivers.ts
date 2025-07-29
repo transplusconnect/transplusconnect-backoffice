@@ -65,6 +65,25 @@ export const useDriverStore = defineStore('drivers', {
       }
     },
 
+    async search(term:string):Promise<Driver[]>{
+      this.loading = true;
+      this.errorMessage = null
+      try {
+        const apiResponse = await axios.get(`/transporters/search`,{params:{search:term}});
+        this.loading = false;
+        if (apiResponse.status === 200) {
+          return apiResponse.data.data;
+        } else {
+          this.errorMessage = "Une erreur s'est produite";
+          return Promise.reject();
+        }
+      }catch (e){
+        this.errorMessage = "Une erreur s'est produite";
+        this.loading = false;
+        return Promise.reject();
+      }
+    },
+
     async getUserDriver(id:string):Promise<Driver>{
       this.loading = true;
       this.errorMessage = null

@@ -35,7 +35,7 @@ const formSchema = toTypedSchema(z.object({
   email: z.string().email(),
 }))
 
-const { handleSubmit } = useForm({
+const { handleSubmit, resetForm } = useForm({
   validationSchema: formSchema,
 })
 
@@ -67,6 +67,7 @@ const createAdmin = handleSubmit(async (values) =>{
       showErrorMessage.value = true;
     }
   }
+  resetForm();
 })
 </script>
 

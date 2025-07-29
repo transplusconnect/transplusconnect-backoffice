@@ -13,8 +13,7 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogCancel,
-  AlertDialogAction,
-  AlertDialogTrigger
+  AlertDialogAction
 } from "@/components/ui/alert-dialog";
 import {useRouter} from "vue-router";
 import {useUserStore} from "@/stores/user.ts";
@@ -32,6 +31,7 @@ const loading = ref(false);
 const showErrorMessage = ref(false);
 const errorMessage = ref("");
 const showUserDetails = ref(false);
+const openModal = ref<boolean>(false);
 
 const convertUserRole = (type: "super-admin"|"manager"|"admin") => {
   switch (type) {
@@ -86,53 +86,51 @@ const logout = async () => {
 
       <DropdownMenuSeparator class="bg-gray-700" />
 
-
-        <AlertDialog>
-          <AlertDialogTrigger>
-            <DropdownMenuItem
-              class=" w-full text-red-400 hover:bg-red-500/10 focus:bg-red-500/10 cursor-pointer"
-            >
-            <LogOut class="mr-2 h-4 w-4" />
-            <span>Se Déconnecter</span>
-            </DropdownMenuItem>
-          </AlertDialogTrigger>
-          <AlertDialogContent class="bg-gray-900 border-gray-800">
-            <AlertDialogHeader>
-              <AlertDialogTitle class="text-white flex items-center gap-2">
-                <LogOut class="h-5 w-5 text-red-400" />
-                Confirmer la Déconnexion
-              </AlertDialogTitle>
-              <AlertDialogDescription class="text-gray-400">
-                Êtes-vous sûr de vouloir vous déconnecter ? Vous devrez vous reconnecter pour accéder au tableau de bord.
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel
-                class="border-gray-700 text-white hover:bg-gray-800 bg-transparent"
-                :disabled="loading"
-              >
-                Annuler
-              </AlertDialogCancel>
-              <AlertDialogAction
-                @click="logout"
-                :disabled="loading"
-                class="bg-red-600 hover:bg-red-700 text-white"
-              >
-                <div v-if="loading" class="flex items-center gap-2">
-                  <div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                  Déconnexion...
-                </div>
-                <div v-else class="flex items-center gap-2">
-                  <LogOut class="h-4 w-4 mr-2" />
-                  Se Déconnecter
-                </div>
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
+      <DropdownMenuItem
+        @click="openModal=true"
+        class=" w-full text-red-400 hover:bg-red-500/10 focus:bg-red-500/10 cursor-pointer"
+      >
+        <LogOut class="mr-2 h-4 w-4" />
+        <span>Se Déconnecter</span>
+      </DropdownMenuItem>
     </DropdownMenuContent>
   </DropdownMenu>
-
+  <AlertDialog :open="openModal" :default-open="openModal">
+    <AlertDialogContent class="bg-gray-900 border-gray-800">
+      <AlertDialogHeader>
+        <AlertDialogTitle class="text-white flex items-center gap-2">
+          <LogOut class="h-5 w-5 text-red-400" />
+          Confirmer la Déconnexion
+        </AlertDialogTitle>
+        <AlertDialogDescription class="text-gray-400">
+          Êtes-vous sûr de vouloir vous déconnecter ? Vous devrez vous reconnecter pour accéder au tableau de bord.
+        </AlertDialogDescription>
+      </AlertDialogHeader>
+      <AlertDialogFooter>
+        <AlertDialogCancel
+          @click="openModal = false"
+          class="border-gray-700 text-white hover:bg-gray-800 bg-transparent"
+          :disabled="loading"
+        >
+          Annuler
+        </AlertDialogCancel>
+        <AlertDialogAction
+          @click="logout"
+          :disabled="loading"
+          class="bg-red-600 hover:bg-red-700 text-white"
+        >
+          <div v-if="loading" class="flex items-center gap-2">
+            <div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+            Déconnexion...
+          </div>
+          <div v-else class="flex items-center gap-2">
+            <LogOut class="h-4 w-4 mr-2" />
+            Se Déconnecter
+          </div>
+        </AlertDialogAction>
+      </AlertDialogFooter>
+    </AlertDialogContent>
+  </AlertDialog>
 </template>
 
 <style scoped>

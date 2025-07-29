@@ -40,7 +40,7 @@ const driverColumns = [
   {
     key: "actions",
     label: "Actions",
-    component:({value})=>h(DriversActionButtons,{driver:value.driver}),
+    component:({value})=>h(DriversActionButtons,{driver:value.driver,user:value.user}),
   },
 
 

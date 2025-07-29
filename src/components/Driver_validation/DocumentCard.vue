@@ -106,8 +106,10 @@ const props = defineProps<{
         size="sm"
         variant="outline"
         class="flex-1 border-gray-700 text-white hover:bg-gray-800 bg-transparent text-xs">
-        <Download class="h-3 w-3 mr-1" />
-        Télécharger
+        <a :href="documentUrl" target="_blank" rel="noopener">
+          <Download class="h-3 w-3 mr-1" />
+          Télécharger
+        </a>
       </Button>
   </div>
 
