@@ -2,7 +2,7 @@ import { type AppUser } from '@/models/appUser.ts'
 
 export interface Driver {
   id:                     string;
-  user:                   AppUser;
+  user?:                   AppUser;
   rib_number:             string|null;
   identity_card_front_url:      string|null;
   identity_card_back_url:      string|null;

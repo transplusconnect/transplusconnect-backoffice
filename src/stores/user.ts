@@ -41,6 +41,7 @@ export  const useUserStore = defineStore('user',{
         const apiResponse = await  axios.post('admins/login',query);
         const token = apiResponse.data.access_token;
         localStorage.setItem('token', token);
+        await this.getCurrentUser();
         return true
       }catch (error) {
         this.errorMessage = "Email ou mot de passe incorrect, veuillez réessayer";
@@ -129,6 +130,22 @@ export  const useUserStore = defineStore('user',{
       }
       this.errorMessage = "Une erreur est survenue, veuillez réessayer";
       return false;
+    },
+
+    async downloadFile(url:string):Promise<void> {
+      const response = await axios.get(url, {
+        responseType: 'blob',
+      });
+
+      const blobUrl = window.URL.createObjectURL(new Blob([response.data]));
+
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.setAttribute('download', 'file.pdf'); // optional filename
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(blobUrl);
     }
 
   }

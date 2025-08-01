@@ -63,11 +63,11 @@ onMounted(getDriver)
         <ArrowLeft class="h-4 w-4 mr-2" />
         Retour
       </Button>
-      <PageHeader :title="`Détails du Chauffeur - ${driver?.user.first_name} ${driver?.user.last_name}`"></PageHeader>
+      <PageHeader v-if="driver && driver.user" :title="`Détails du Chauffeur - ${driver.user.first_name} ${driver.user.last_name}`"></PageHeader>
     </div>
 
 
-    <div v-if="driver" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div v-if="driver && driver.user" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <Card class="bg-gray-900 border-gray-800">
         <CardHeader>
           <CardTitle class="text-white flex items-center gap-2">

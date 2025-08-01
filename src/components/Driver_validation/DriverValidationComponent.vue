@@ -65,9 +65,9 @@ const tableData = computed( ()=>{
     pendingRequests.value.forEach(item => {
       data.push({
         "actions":item.id,
-        "name":`${item.user.first_name} ${item.user.last_name}`,
-        "email":item.user.email,
-        "phone":item.user.phone_number,
+        "name":`${item.user?.first_name} ${item.user?.last_name}`,
+        "email":item.user?.email,
+        "phone":item.user?.phone_number,
         "submittedDate":formatDate(item.created_at.toString()),
         "status":"En attente",
         "documents":{

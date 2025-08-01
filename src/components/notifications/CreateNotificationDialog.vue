@@ -23,7 +23,7 @@ const formSchema = toTypedSchema(z.object({
   message:z.string(),
 }))
 
-const {handleSubmit} = useForm({
+const {handleSubmit, resetForm} = useForm({
   validationSchema: formSchema,
 })
 
@@ -49,6 +49,7 @@ const createNotification = handleSubmit(async (values) => {
     errorMessage.value = "Une erreur est survenue, veuillez réessayer";
     showErrorMessage.value = true;
   }
+  resetForm();
 });
 
 </script>

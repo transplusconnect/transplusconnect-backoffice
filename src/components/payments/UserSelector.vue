@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils.ts'
 import { onMounted, ref, watch } from 'vue'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { X,User, ChevronsUpDown, Check } from 'lucide-vue-next'
+import { X,User, ChevronsUpDown, Check , Search} from 'lucide-vue-next'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import type { Driver } from '@/models/driver.ts'
 import { useDriverStore } from '@/stores/drivers.ts'
@@ -49,8 +49,12 @@ const getDrivers = async () => {
   }
 }
 
-const getInitials = (firstName: string, lastName: string) => {
-  return `${firstName[0].toUpperCase()}${lastName[0].toUpperCase()}`;
+const getInitials = (firstName?: string, lastName?: string) => {
+  if (firstName && lastName){
+    return `${firstName[0].toUpperCase()}${lastName[0].toUpperCase()}`;
+  }else{
+    return "NN"
+  }
 }
 
 const handleClickOutside = (event: MouseEvent) => {
@@ -132,11 +136,11 @@ onMounted(getDrivers)
     >
         <div v-if="selectedUser &&!isSearchActive" class="flex items-center gap-3 flex-1 min-w-0">
           <div class="flex-shrink-0 w-8 h-8 bg-[#FF7300] rounded-full flex items-center justify-center text-white text-sm font-medium">
-            {{getInitials(selectedUser.user.first_name, selectedUser.user.last_name)}}
+            {{getInitials(selectedUser.user?.first_name, selectedUser.user?.last_name)}}
           </div>
           <div class="flex-1 min-w-0">
-            <p class="text-white font-medium truncate">{{selectedUser.user.first_name}} {{selectedUser.user.last_name}}</p>
-            <p class="text-gray-400 text-xs truncate">{{selectedUser.user.email}}</p>
+            <p class="text-white font-medium truncate">{{selectedUser.user?.first_name}} {{selectedUser.user?.last_name}}</p>
+            <p class="text-gray-400 text-xs truncate">{{selectedUser.user?.email}}</p>
           </div>
           <Badge
             variant="outline"
@@ -189,12 +193,12 @@ onMounted(getDrivers)
           @click="handleUserSelect(driver)"
         >
         <div class="flex-shrink-0 w-10 h-10 bg-[#FF7300] rounded-full flex items-center justify-center text-white font-medium">
-          {{getInitials(driver.user.first_name, driver.user.last_name)}}
+          {{getInitials(driver.user?.first_name, driver.user?.last_name)}}
         </div>
 
         <div class="flex-1 min-w-0">
           <div class="flex items-center gap-2 mb-1">
-            <p class="text-white font-medium truncate">{{driver.user.first_name}} {{driver.user.last_name}}</p>
+            <p class="text-white font-medium truncate">{{driver.user?.first_name}} {{driver.user?.last_name}}</p>
             <Badge
               variant="outline"
               class="text-xs flex-shrink-0 border-blue-500 text-blue-400"
@@ -202,7 +206,7 @@ onMounted(getDrivers)
             Transporteur
             </Badge>
           </div>
-          <p class="text-gray-400 text-sm truncate">{{driver.user.email}}</p>
+          <p class="text-gray-400 text-sm truncate">{{driver.user?.email}}</p>
         </div>
 
         <div class="text-right flex-shrink-0">

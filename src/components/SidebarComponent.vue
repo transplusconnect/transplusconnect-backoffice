@@ -119,7 +119,6 @@ onMounted(()=>{
   const path = route.path;
   const pathName = path.split('/')[1];
   const current = items.find(item=>(item.url == '/'+pathName));
-  console.log(pathName);
   if (current) {
     currentPage.value = current?.title
   }else{
@@ -128,10 +127,14 @@ onMounted(()=>{
     })
   }
 
+  if(userStore.user){
+    user.value = userStore.user
+  }
 })
 
 watch(()=>userStore.user, (newUser) => {
   if (newUser) {
+    console.log(newUser);
     user.value = newUser
   }
 })
@@ -183,9 +186,12 @@ watch(()=>userStore.user, (newUser) => {
           </h1>
         </div>
         <div class="flex items-center gap-4">
+          <!--
+            TODO: Add notifications component
           <Button variant="ghost" size="icon" class="text-white hover:bg-gray-800">
             <Bell class="h-5 w-5" />
           </Button>
+          -->
           <user-menu :user="user" :initials="getCurrentUserInitials()" />
         </div>
       </div>

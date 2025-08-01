@@ -7,6 +7,7 @@ import {
   DialogTitle,
   DialogDescription,
   DialogTrigger,
+  DialogClose
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
@@ -18,6 +19,7 @@ import { usePaymentStore } from '@/stores/payments.ts'
 import ErrorMessageToast from '@/components/utils/ErrorMessageToast.vue'
 import SuccessMessageToast from '@/components/utils/SuccessMessageToast.vue'
 
+
 const paymentStore = usePaymentStore()
 
 const loading = ref(false);
@@ -28,6 +30,7 @@ const showSuccessMessage = ref(false);
 const selectedDriver = ref<Driver>();
 const amount = ref<number>();
 
+
 const payout = async ()=>{
   loading.value = true
   showErrorMessage.value = false
@@ -36,7 +39,7 @@ const payout = async ()=>{
   }else{
     if (await paymentStore.payout(selectedDriver.value.id,amount.value)){
       loading.value = false
-      successMessage.value = `Versement de ${amount.value}€ initié avec succès pour ${selectedDriver.value.user.first_name} ${selectedDriver.value.user.last_name}`
+      successMessage.value = `Versement de ${amount.value}€ initié avec succès pour ${selectedDriver.value.user?.first_name} ${selectedDriver.value.user?.last_name}`
       showSuccessMessage.value = true
     }else {
       loading.value = false
@@ -54,13 +57,19 @@ const payout = async ()=>{
 const getInitials = (firstName: string, lastName: string) => {
   return `${firstName[0].toUpperCase()}${lastName[0].toUpperCase()}`;
 }
+const handleDialogStateChange = (open :boolean )=>{
+  if (!open) {
+    selectedDriver.value = undefined;
+    amount.value = undefined;
+  }
+}
 
 </script>
 
 <template>
   <error-message-toast :show-toast="showErrorMessage" :message="errorMessage"/>
   <success-message-toast :show-toast="showSuccessMessage" :message="successMessage"/>
-  <Dialog>
+  <Dialog @update:open="value => handleDialogStateChange(value)">
     <DialogTrigger>
         <Button class="bg-[#FF7300] hover:bg-[#e6670a] text-white">Déclencher Versement Manuel</Button>
     </DialogTrigger>
@@ -78,7 +87,7 @@ const getInitials = (firstName: string, lastName: string) => {
           Utilisateur *
         </Label>
         <UserSelector :selected-user="selectedDriver" @driver-selected="value => selectedDriver=value" @clear="selectedDriver=undefined" :disabled="loading"/>
-        <div v-if="selectedDriver" class="mt-3 p-4 bg-gray-800 rounded-lg border border-gray-700">
+        <div v-if="selectedDriver && selectedDriver.user" class="mt-3 p-4 bg-gray-800 rounded-lg border border-gray-700">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 bg-[#FF7300] rounded-full flex items-center justify-center text-white font-medium">
@@ -123,14 +132,17 @@ const getInitials = (firstName: string, lastName: string) => {
       </div>
 
       <div class="flex gap-3 pt-4">
-        <Button
-          type="button"
-          variant="outline"
-          :disabled="loading"
-          class="flex-1 border-gray-700 text-white hover:bg-gray-800 bg-transparent"
-        >
-        Annuler
-        </Button>
+        <DialogClose as-child>
+          <Button
+            type="button"
+            variant="outline"
+            :disabled="loading"
+            class="flex-1 border-gray-700 text-white hover:bg-gray-800 bg-transparent"
+          >
+            Annuler
+          </Button>
+        </DialogClose>
+
         <Button
           type="submit"
           :disabled="!selectedDriver || !amount || loading"
