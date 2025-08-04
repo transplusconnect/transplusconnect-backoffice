@@ -8,6 +8,7 @@ import {useOrderStore} from "@/stores/orders.ts";
 import ErrorMessageToast from "@/components/utils/ErrorMessageToast.vue";
 import type {Order} from "@/models/order.ts";
 import DashboardShell from '@/components/utils/DashboardShell.vue'
+import ActionButtons from '@/components/order_management/ActionButtons.vue'
 
 const columns = [
   { key: "id", label: "ID Commande" },
@@ -21,13 +22,12 @@ const columns = [
     component:({value})=>h(StatusBadge,{status:value})
   },
   { key: "price", label: "Prix Total" },
-/*
-  TODO: Implement action buttons
-{
-  key: "actions",
-  label: "Actions",
-  component:ActionButtons
-},*/
+
+  {
+    key: "actions",
+    label: "Actions",
+    component:({value})=>h(ActionButtons, {order:value})
+  },
 ]
 
 const filters = [
@@ -107,7 +107,8 @@ if (orders.value){
       driver:order.transporter? `${order.transporter.user.first_name} ${order.transporter.user.last_name}` : '_',
       distance: order.estimated_distance+'km',
       status: convertOrderStatus(order.status),
-      price:order.total_price+'€'
+      price:order.total_price+'€',
+      actions:order
     })
   });
   return data;

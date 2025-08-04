@@ -12,7 +12,7 @@ export  interface Order {
   type:                   string;
   volume:                 string;
   description:            string|null;
-  estimated_time:         string|null;
+  estimated_time:         number;
   estimated_price:        string|null;
   estimated_distance:     string|null;
   floor_number:           number|null;
@@ -26,6 +26,11 @@ export  interface Order {
   is_reserved:            boolean;
   expected_delivery_date: null|Date;
   expected_delivery_time: null|Date;
+  is_reviewed:            boolean;
+  is_paid:                boolean;
+  locations:              Location[];
+  nature:                 Nature;
+  constituants:           Constituant[];
   transporter_id:         null|string;
   transporter : Driver|null;
   delivery_price:         number|null;
@@ -34,4 +39,30 @@ export  interface Order {
   total_price:            number|null;
   created_at:             Date;
   updated_at:             Date;
+}
+
+
+export interface Constituant {
+  id:         string;
+  nature_id:  string;
+  name:       string;
+  created_at: Date;
+  updated_at: Date;
+}
+
+export interface Location {
+  id:                    string;
+  departure:             string;
+  departure_longitude:   string;
+  departure_latitude:    string;
+  destination:           string;
+  destination_longitude: string;
+  destination_latitude:  string;
+}
+
+export interface Nature {
+  id:          string;
+  name:        string;
+  description: string;
+  image_url:   string;
 }

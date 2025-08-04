@@ -76,6 +76,7 @@ export const usePaymentStore = defineStore('payments', {
 
     async searchPayments(term:string, type?:'pending'|'paid'|'failed', start?:string, end?:string): Promise<Payment[]> {
       this.loading = true;
+      this.errorMessage = null
       try {
         const query:{search:string,type?:'pending'|'paid'|'failed' ,start_date?:string, end_date?:string} = {
           search:term
@@ -102,6 +103,25 @@ export const usePaymentStore = defineStore('payments', {
       this.loading = true;
       try {
         const apiResponse = await axios.post(`/payments/payout`, {user_id:user_id, amount:amount});
+        this.loading = false;
+        if (apiResponse.status === 200) {
+          return true
+        }else {
+          this.errorMessage = "Une erreur est survenue, veuillez réessayer "
+          return false
+        }
+      }catch (e){
+        this.errorMessage = "Une erreur est survenue, veuillez réessayer"
+        this.loading = false;
+        return false
+      }
+    },
+
+    async refund(id:string):Promise<boolean>{
+      this.loading = true;
+      this.errorMessage = null
+      try {
+        const apiResponse = await axios.post(`/payments/refund/${id}`);
         this.loading = false;
         if (apiResponse.status === 200) {
           return true
