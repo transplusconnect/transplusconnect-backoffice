@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger, DialogClose} from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger, DialogClose, DialogFooter} from '@/components/ui/dialog'
 import { Eye, Package, Weight, CheckCircle, XCircle, Ruler, MapPin, Calendar , Clock, User, Truck, RefreshCw} from 'lucide-vue-next'
 import type { Order } from '@/models/order.ts'
 import { ScrollArea } from '@/components/ui/scroll-area'
@@ -58,6 +58,13 @@ const formatDate=(dateString: string)=>{
 
 }
 
+const formatTime = (dateString: string)=>{
+  const date = new Date(dateString);
+  const hour = String(date.getHours()).padStart(2, '0');
+  const minute = String(date.getMinutes()).padStart(2, '0');
+  return `${hour}:${minute}`;
+}
+
 const refund= async ()=>{
   loading.value = true;
   showSuccessMessage.value = false;
@@ -112,11 +119,11 @@ const refund= async ()=>{
               </div>
               <div>
                 <Label class="text-gray-300">Prix Total</Label>
-                <p class="text-white font-medium text-lg">{{ order.total_price }}</p>
+                <p class="text-white font-medium text-lg">{{ order.total_price }} €</p>
               </div>
               <div>
                 <Label class="text-gray-300">Créé le</Label>
-                <p class="text-white font-medium">{{formatDate(order.created_at.toString()) }}</p>
+                <p class="text-white font-medium">{{formatDate(order.created_at.toString()) }} à {{formatTime(order.created_at.toString())}}</p>
               </div>
               <div>
                 <Label class="text-gray-300">Distance Estimée</Label>
@@ -124,7 +131,7 @@ const refund= async ()=>{
               </div>
               <div>
                 <Label class="text-gray-300">Durée Estimée</Label>
-                <p class="text-white font-medium">{{ order.estimated_time/3600 }} min</p>
+                <p class="text-white font-medium">{{ Math.round( (order.estimated_time/3600)*Math.pow(10,2))/Math.pow(10,2) }} min</p>
               </div>
             </div>
           </div>
@@ -240,21 +247,21 @@ const refund= async ()=>{
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">Accepté le</span>
                 <span class="text-white font-medium">
-                  <span v-if="order.accepted_at">{{ formatDate(order.accepted_at?.toString()) }}</span>
+                  <span v-if="order.accepted_at">{{ formatDate(order.accepted_at?.toString()) }} à {{formatTime(order.accepted_at?.toString())}}</span>
                   <span v-else class="text-gray-500 italic">En attente</span>
                 </span>
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">Récupéré le</span>
                 <span class="text-white font-medium">
-                  <span v-if="order.delivered_at">{{ formatDate(order.delivered_at?.toString()) }}</span>
+                  <span v-if="order.retrieved_at">{{ formatDate(order.retrieved_at?.toString()) }} à {{ formatTime(order.retrieved_at?.toString()) }}</span>
                   <span v-else class="text-gray-500 italic">En attente</span>
                 </span>
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">Livré le</span>
                 <span class="text-white font-medium">
-                  <span v-if="order.delivered_at">{{ formatDate(order.delivered_at?.toString()) }}</span>
+                  <span v-if="order.delivered_at">{{ formatDate(order.delivered_at?.toString()) }} à {{ formatTime(order.delivered_at?.toString()) }}</span>
                   <span v-else class="text-gray-500 italic">En attente</span>
                 </span>
               </div>
@@ -312,15 +319,15 @@ const refund= async ()=>{
                 <div class="space-y-2">
                   <div>
                     <span class="text-gray-400 text-sm">Nom:</span>
-                    <p class="text-white font-medium">{{ order.user?.first_name }} {{ order.user?.last_name }}</p>
+                    <p class="text-white font-medium break-words whitespace-normal">{{ order.user?.first_name }} {{ order.user?.last_name }}</p>
                   </div>
                   <div>
                     <span class="text-gray-400 text-sm">Email:</span>
-                    <p class="text-white font-medium">{{ order.user?.email }}</p>
+                    <p class="text-white font-medium break-words whitespace-normal">{{ order.user?.email }}</p>
                   </div>
                   <div>
                     <span class="text-gray-400 text-sm">Téléphone:</span>
-                    <p class="text-white font-medium">{{ order.user?.phone_number }}</p>
+                    <p class="text-white font-medium break-words whitespace-normal">{{ order.user?.phone_number }}</p>
                   </div>
                 </div>
               </div>
@@ -332,16 +339,16 @@ const refund= async ()=>{
                 <div class="space-y-2">
                   <div>
                     <span class="text-gray-400 text-sm">Nom:</span>
-                    <p class="text-white font-medium">{{ order.transporter?.user?.first_name }}
+                    <p class="text-white font-medium break-words whitespace-normal">{{ order.transporter?.user?.first_name }}
                       {{ order.transporter?.user?.last_name }}</p>
                   </div>
                   <div>
                     <span class="text-gray-400 text-sm">Email:</span>
-                    <p class="text-white font-medium">{{ order.transporter?.user?.email }}</p>
+                    <p class="text-white font-medium break-words whitespace-normal">{{ order.transporter?.user?.email }}</p>
                   </div>
                   <div>
                     <span class="text-gray-400 text-sm">Téléphone:</span>
-                    <p class="text-white font-medium">{{ order.transporter?.user?.phone_number }}</p>
+                    <p class="text-white font-medium break-words whitespace-normal">{{ order.transporter?.user?.phone_number }}</p>
                   </div>
                 </div>
               </div>
@@ -350,7 +357,7 @@ const refund= async ()=>{
         </div>
       </ScrollArea>
 
-      <div class="flex justify-between pt-4 border-t border-gray-700">
+      <DialogFooter class="pt-2 border-t border-gray-700">
         <AlertDialog >
           <AlertDialogTrigger>
             <Button
@@ -405,7 +412,7 @@ const refund= async ()=>{
           </Button>
         </DialogClose>
 
-      </div>
+      </DialogFooter>
     </DialogContent>
   </Dialog>
 
