@@ -26,17 +26,24 @@ const getStatusColor = (status:string) => {
     case 'envoyé':
     case 'sent':
     case 'livré':
+    case 'activation de compte':
+    case 'commande livré':
       return 'bg-green-600 text-white'
     case 'en attente':
     case 'pending':
     case 'programmé':
     case 'scheduled':
+    case "commande accepter":
       return 'bg-yellow-600 text-white'
     case 'en cours':
     case 'in progress':
     case 'in-progress':
     case 'en chemin':
     case 'récuperation':
+    case 'commande récupérer':
+    case 'commande en chemin':
+    case 'campagne':
+    case 'nouvelle commande':
       return 'bg-blue-600 text-white'
     case 'rejeté':
     case 'rejected':
@@ -44,6 +51,7 @@ const getStatusColor = (status:string) => {
     case 'failed':
     case 'annulé':
     case 'cancelled':
+    case "echec d'activation":
       return 'bg-red-600 text-white'
     case 'inactif':
     case 'inactive':

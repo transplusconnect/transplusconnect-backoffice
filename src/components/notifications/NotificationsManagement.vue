@@ -60,14 +60,37 @@ const formatDate=(dateString: string)=>{
   return `${day}/${month}/${year}`;
 }
 
+const convertNotificationType = (type: string) => {
+  switch (type) {
+    case "activation_success":
+      return "Activation de compte";
+    case "order_accepted":
+      return "Commande accepter";
+    case "order_on_road":
+      return "Commande récupérer";
+    case "order_on_delivery":
+      return "Commande en chemin";
+    case "order_delivered":
+      return "Commande livré"
+    case "batch-send":
+      return "Campagne"
+    case "new_order":
+      return "Nouvelle commande"
+    case "activation_failed":
+      return "Echec d'activation"
+    default:
+      return "Notification"
+  }
+}
+
 const notificationData = computed(()=>{
   if (notifications.value){
-    let data = []
+    const data = []
     notifications.value.forEach(notification=>{
       data.push({
         title: notification.title,
         message: notification.message.length>46?notification.message.slice(0,45)+'...':notification.message,
-        type: notification.type,
+        type: convertNotificationType(notification.type),
         createdAt:formatDate(notification.created_at.toString()),
         readAt:notification.read_at? formatDate(notification.read_at.toString()):'Non lu',
         actions:notification

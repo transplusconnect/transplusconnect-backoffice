@@ -49,6 +49,25 @@ export const  useOrderStore = defineStore('orders', {
         this.errorMessage = "Une erreur est survenue, veuillz réessayer ";
         return Promise.reject();
       }
+    },
+
+    async getOrder(id:string):Promise<Order>{
+      this.loading = true;
+      this.errorMessage = null
+      console.log(id)
+      try {
+        const apiResponse = await axios.get(`/orders/${id}`);
+        this.loading = false
+        if(apiResponse.status === 200){
+          return apiResponse.data.data;
+        }else{
+          this.errorMessage = "Une erreur est survenue, veuillez réessayer";
+          return Promise.reject();
+        }
+      }catch (e){
+        this.errorMessage = "Une erreur est survenue, veuillz réessayer ";
+        return Promise.reject();
+      }
     }
   }
 })

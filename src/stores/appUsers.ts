@@ -2,7 +2,6 @@ import { defineStore } from 'pinia'
 import type { AppUser } from '@/models/appUser.ts'
 import axios from 'axios'
 import type { Order } from '@/models/order.ts'
-import type {User} from "@/models/user.ts";
 
 export const useAppUserStore = defineStore('appUserStore', {
   state(){
@@ -23,24 +22,6 @@ export const useAppUserStore = defineStore('appUserStore', {
         this.loading = false;
         if (apiResponse.status === 200) {
           this.users = apiResponse.data.data;
-        }else {
-          this.errorMessage = "Une erreur s'est produite";
-          return Promise.reject();
-        }
-      }catch(e){
-        this.errorMessage = "Une erreur s'est produite";
-        this.loading = false;
-        return Promise.reject();
-      }
-    },
-
-    async getUser(id:string):Promise<AppUser>{
-      this.loading=true;
-      try {
-        const apiResponse = await  axios.get(`/users/${id}`);
-        this.loading = false;
-        if (apiResponse.status === 200) {
-          return apiResponse.data.data;
         }else {
           this.errorMessage = "Une erreur s'est produite";
           return Promise.reject();
@@ -145,14 +126,14 @@ export const useAppUserStore = defineStore('appUserStore', {
       }
     },
 
-    async getUser(id:string):Promise<User>{
+    async getUser(id:string):Promise<AppUser>{
       this.loading=true;
       this.errorMessage = null
       try {
         const apiResponse = await  axios.get(`/users/${id}`);
         this.loading = false;
         if (apiResponse.status === 200) {
-          return apiResponse.data;
+          return apiResponse.data.data;
         }else {
           this.errorMessage = "Une erreur s'est produite";
           return Promise.reject();

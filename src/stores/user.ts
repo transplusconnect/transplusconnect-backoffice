@@ -146,6 +146,31 @@ export  const useUserStore = defineStore('user',{
       link.click();
       document.body.removeChild(link);
       window.URL.revokeObjectURL(blobUrl);
+    },
+
+    async changePassword(oldPassword:string, newPassword:string, newPasswordConfirmation:string):Promise<boolean>{
+      this.loading=true;
+      this.errorMessage = null
+
+      try {
+        const query = {
+          old_password: oldPassword,
+          new_password: newPassword,
+          new_password_confirmation: newPasswordConfirmation
+        }
+        const apiResponse = await axios.post('admins/password/change',query)
+        this.loading=false;
+        if(apiResponse.status === 200){
+          return true;
+        }else {
+          this.errorMessage="Une erreur est survenue, veuillez réessayer";
+          return false;
+        }
+      }catch (e){
+        this.loading=false;
+        this.errorMessage="Une erreur est survenue, veuillez réessayer";
+        return false;
+      }
     }
 
   }
