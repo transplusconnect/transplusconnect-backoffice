@@ -10,6 +10,7 @@ import CommentPreview from '@/components/reviews/CommentPreview.vue'
 import { useReviewStore } from '@/stores/reviews.ts'
 import ErrorMessageToast from '@/components/utils/ErrorMessageToast.vue'
 import type { Review } from '@/models/review.ts'
+import ReviewDetailDialog from '@/components/reviews/ReviewDetailDialog.vue'
 
 const filter = [
   {
@@ -43,13 +44,12 @@ const columns = [
     label: "Commande",
   },
   { key: "date", label: "Date" },
-/*
-  TODO: Implement action buttons
-{
-  key: "actions",
-  label: "Actions",
-  component:ActionButtons,
-},*/
+
+  {
+    key: "actions",
+    label: "Actions",
+    component:({value})=>h(ReviewDetailDialog,{review:value}),
+  },
 ]
 
 const reviewStore = useReviewStore();
@@ -89,7 +89,8 @@ if (reviews.value){
       rating: review.rating,
       comment: review.content.length>46?review.content.slice(0,45)+'...':review.content,
       date: review.created_at?formatDate(review.created_at.toString()):'_',
-      order:review.order?review.order.code:'_'
+      order:review.order?review.order.code:'_',
+      actions:review,
     })
   });
   return data;

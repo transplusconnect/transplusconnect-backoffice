@@ -395,13 +395,14 @@ const refund= async ()=>{
                 :disabled="loading"
                 class="bg-red-600 hover:bg-red-700 text-white"
               >
-
                 <div v-if="loading" class="flex items-center gap-2">
                   <div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                   Traitement...
                 </div>
-                <RefreshCw class="h-4 w-4 mr-2" />
-                Confirmer le Remboursement
+                <div v-else>
+                  <RefreshCw class="h-4 w-4 mr-2" />
+                  Confirmer le Remboursement
+                </div>
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
