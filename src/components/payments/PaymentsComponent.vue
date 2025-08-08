@@ -12,6 +12,7 @@ import type { Payout } from '@/models/payout.ts'
 import DashboardShell from '@/components/utils/DashboardShell.vue'
 import ErrorMessageToast from '@/components/utils/ErrorMessageToast.vue'
 import ManualPayoutDialog from '@/components/payments/ManualPayoutDialog.vue'
+import PaymentDetailsDialog from '@/components/payments/PaymentDetailsDialog.vue'
 
 const columns = [
   { key: "date", label: "Date" },
@@ -23,13 +24,11 @@ const columns = [
     component : ({value})=>h(StatusBadge,{status:value})
   },
   { key: "commission", label: "Commission" },
-/*
-  TODO: Implement action buttons
-{
-  key: "actions",
-  label: "Actions",
-  component: ActionButtons
-},*/
+  {
+    key: "actions",
+    label: "Actions",
+    component: ({value})=>h(PaymentDetailsDialog,{payment:value})
+  },
 ]
 
 const paymentStore = usePaymentStore();
@@ -101,6 +100,7 @@ const data = [];
 if (payments.value){
   payments.value.forEach((payment)=>{
     data.push({
+      actions:payment,
       date: formatDate(payment.created_at.toString()),
       user: `${payment.user.first_name} ${payment.user.last_name}`,
       amount: payment.amount+'€',
