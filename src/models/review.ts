@@ -8,6 +8,6 @@ export interface Review {
   user_id: string;
   user:AppUser|null;
   order:Order|null;
-  created_at: Date|null;
-  updated_at: Date|null;
+  created_at: Date;
+  updated_at: Date;
 }
