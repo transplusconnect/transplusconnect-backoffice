@@ -1,16 +1,17 @@
 <script setup lang="ts">
-import {Edit,Trash2} from 'lucide-vue-next'
-import { Button } from '@/components/ui/button'
+import type { Promotion } from '@/models/promotion.ts'
+import UpdatePromotionDialog from '@/components/promotions/UpdatePromotionDialog.vue'
+import DeletePromotionDialog from '@/components/promotions/DeletePromotionDialog.vue'
+
+const props = defineProps<{
+  promotion:Promotion
+}>()
 </script>
 
 <template>
   <div class="flex gap-2">
-    <Button size="sm" variant="ghost" class="text-gray-300 hover:text-white hover:bg-gray-800">
-      <Edit className="h-4 w-4" />
-    </Button>
-    <Button size="sm" variant="ghost" class="text-gray-300 hover:text-white hover:bg-gray-800">
-      <Trash2 class="h-4 w-4" />
-    </Button>
+    <UpdatePromotionDialog :promotion="promotion"/>
+    <DeletePromotionDialog :promotion="promotion"/>
   </div>
 </template>
 

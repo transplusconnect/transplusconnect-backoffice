@@ -7,6 +7,7 @@ import {computed, h, onMounted, ref, watch} from 'vue'
 import StatusBadge from '@/components/utils/StatusBadge.vue'
 import type {Promotion} from "@/models/promotion.ts";
 import {usePromotionStore} from "@/stores/promotions.ts";
+import ActionButtons from '@/components/promotions/ActionButtons.vue'
 
 const columns = [
   { key: "code", label: "Code" },
@@ -19,13 +20,11 @@ const columns = [
     label: "Statut",
     component:({value})=>h(StatusBadge,{status:value})
   },
-/*
-  TODO: Implement action buttons
-{
-  key: "actions",
-  label: "Actions",
-  component:ActionButtons
-},*/
+  {
+    key: "actions",
+    label: "Actions",
+    component:({value})=>h(ActionButtons, {promotion:value})
+  },
 ]
 const promotionStore = usePromotionStore();
 
@@ -68,6 +67,7 @@ if (promotions.value){
       uses: promotion.available_usage?(promotion.usage??'0'+'/'+promotion.available_usage??'_'):'_',
       expiration: promotion.end_date?formatDate(promotion.end_date.toString()):'_',
       status:convertPromotionType(promotion.status),
+      actions:promotion,
     })
   })
   return data
